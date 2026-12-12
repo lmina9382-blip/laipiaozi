@@ -3,12 +3,15 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   site, contacts, about, experience, skills, stats, clients, services, process as steps,
-  testimonials, pricing, faq, projects, posts, heroTerminalLines,
+  testimonials, pricing, faq, projects, posts,
 } from './data.mjs';
+import { storeCategories, storeProducts } from './store.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const DATA_DIR = path.join(__dirname, 'data');
+const SITE_URL = 'https://laipiaozii.com';
+const PAYMENT_ADDRESS = 'TLuqQUBhVKe34TeRc7yCcxRrGtXWizRVbY';
 
 const esc = (s = '') => String(s)
   .replace(/&/g, '&amp;')
@@ -30,6 +33,9 @@ const ICONS = {
   menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
   close: '<path d="M18 6 6 18M6 6l12 12"/>',
   chevron: '<path d="m6 9 6 6 6-6"/>',
+  'chevron-left': '<path d="m15 18-6-6 6-6"/>',
+  'chevron-right': '<path d="m9 18 6-6-6-6"/>',
+  tag: '<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/>',
   'arrow-right': '<path d="M5 12h14M12 5l7 7-7 7"/>',
   'arrow-up-right': '<path d="M7 7h10v10M7 17 17 7"/>',
   'arrow-up': '<path d="M12 19V5M5 12l7-7 7 7"/>',
@@ -49,6 +55,19 @@ const ICONS = {
   home: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
   grid: '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
   code: '<path d="m18 16 4-4-4-4M6 8l-4 4 4 4M14.5 4l-5 16"/>',
+  layout: '<rect width="18" height="7" x="3" y="3" rx="1"/><rect width="9" height="7" x="3" y="14" rx="1"/><rect width="5" height="7" x="16" y="14" rx="1"/>',
+  wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+  hand: '<path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>',
+  handshake: '<path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3M3 4h8"/>',
+  user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1 1 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+  box: '<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/>',
+  package: '<path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73zm1 .27V12"/><path d="M3.29 7 12 12l8.71-5M7.5 4.27l9 5.15"/>',
+  'arrow-up-down': '<path d="m3 16 4 4 4-4M7 20V4M21 8l-4-4-4 4M17 4v16"/>',
+  bag: '<path d="M16 10a4 4 0 0 1-8 0"/><path d="M3.103 6.034h17.794"/><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"/>',
+  'chevrons-left': '<path d="m11 17-5-5 5-5M18 17l-5-5 5-5"/>',
+  'chevrons-right': '<path d="m6 17 5-5-5-5M13 17l5-5-5-5"/>',
+  bolt: '<path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"/>',
   rocket: '<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>',
   lifebuoy: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="m4.93 4.93 4.24 4.24M14.83 9.17l4.24-4.24M14.83 14.83l4.24 4.24M9.17 14.83l-4.24 4.24"/>',
   zap: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
@@ -61,6 +80,7 @@ const ICONS = {
   'map-pin': '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
   filter: '<path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/>',
   external: '<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6"/>',
+  quote: '<path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2a1 1 0 0 1 1 1v1a2 2 0 0 1-2 2a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1a6 6 0 0 0 6-6V5a2 2 0 0 0-2-2zM5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2a1 1 0 0 1 1 1v1a2 2 0 0 1-2 2a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1a6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/>',
 };
 
 function icon(name, size = 18) {
@@ -200,6 +220,7 @@ const navItems = [
   ['home', '首页', 'index.html'],
   ['projects', '项目', 'projects/index.html'],
   ['docs', '文档', 'docs/index.html'],
+  ['store', '店铺', 'store/index.html'],
   ['blog', '博客', 'blog/index.html'],
   ['contact', '联系我们', 'contact/index.html'],
 ];
@@ -231,7 +252,7 @@ function header(active, p) {
     <nav class="main-nav" aria-label="主导航">${links}</nav>
     <div class="header-actions">
       <button class="search-trigger" type="button" data-search-open aria-label="搜索">
-        ${icon('search', 16)}<span class="search-trigger-label">搜索...</span><span class="search-keys"><kbd>Ctrl</kbd><kbd>K</kbd></span>
+        ${icon('search', 16)}<span class="search-trigger-label">搜索...</span><span class="search-keys"><kbd>${active === 'store' ? 'Ctrl' : '⌃'}</kbd><kbd>K</kbd></span>
       </button>
       <div class="lang-wrap" data-dropdown>
         <button class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false">
@@ -285,7 +306,8 @@ function searchModal() {
 }
 
 function footer(p, withTop) {
-  return `<footer class="site-footer">
+  return `<div class="footer-divider" aria-hidden="true"></div>
+<footer class="site-footer">
   <div class="container footer-inner">
     <p>${site.copyright}</p>
     <div class="footer-socials">${socialLinks()}</div>
@@ -305,11 +327,18 @@ function layout({ title, description, p, active, page, body, scripts = '', extra
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description || 'Project showcase, documentation and contact.')}">
   <meta property="og:title" content="${esc(title)}">
-  <meta property="og:description" content="${esc(description || 'Project showcase, documentation and contact.')}">
+  <meta property="og:description" content="${esc(description || site.bio)}">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="${SITE_URL}/">
+  <meta property="og:image" content="${SITE_URL}/assets/og.svg">
+  <meta property="og:site_name" content="${esc(site.name)}">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${esc(title)}">
+  <meta name="twitter:description" content="${esc(description || site.bio)}">
+  <meta name="twitter:image" content="${SITE_URL}/assets/og.svg">
   <link rel="icon" href="${p}assets/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="${p}assets/favicon.svg">
+  <link rel="apple-touch-icon" href="${p}assets/icon-180.png">
+  <link rel="manifest" href="${p}manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.bunny.net">
   <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700|ibm-plex-mono:400,500" rel="stylesheet">
   <script>(function(){try{document.documentElement.classList.add('js');var t=localStorage.getItem('laipiaozi-theme');var d=t?t!=='light':true;document.documentElement.classList.toggle('dark',d);}catch(e){document.documentElement.classList.add('dark')}})();</script>
@@ -320,7 +349,7 @@ function layout({ title, description, p, active, page, body, scripts = '', extra
   <a class="skip-link" href="#main">跳到主要内容</a>
   ${header(active, p)}
   <main id="main">${body}</main>
-  ${footer(p, page === 'home')}
+  ${footer(p, ['home', 'store', 'store-detail', 'store-lookup'].includes(page))}
   ${searchModal()}
   <div class="toast-wrap" id="toast-wrap" aria-live="polite" aria-atomic="true"></div>
   <script src="${p}assets/search-index.js" defer></script>
@@ -333,7 +362,7 @@ function layout({ title, description, p, active, page, body, scripts = '', extra
 
 function sectionAction(link) {
   if (!link) return '';
-  return `<a class="btn btn-secondary section-action" href="${link.href}">${link.label}${icon('arrow-right', 15)}</a>`;
+  return `<a class="btn btn-secondary section-action" href="${link.href}">${link.label}${icon('arrow-right', 20)}</a>`;
 }
 
 function sectionHead(eyebrow, title, desc, link) {
@@ -421,6 +450,7 @@ function postRow(post, p) {
     <a class="post-row-link" href="${p}blog/${post.slug}/index.html">
       <div class="post-meta">
         <span>${esc(post.dateText)}</span>
+        <span class="post-meta-dot" aria-hidden="true">·</span>
         <span>${esc(post.reading)}</span>
       </div>
       <div class="post-main">
@@ -460,6 +490,7 @@ function ctaSection(p) {
     <div class="container">
       <div class="cta-panel" data-reveal>
         <div class="cta-glow" aria-hidden="true"></div>
+        <div class="cta-ascii" aria-hidden="true"><canvas class="cta-plus"></canvas></div>
         <div class="cta-inner">
           <div class="cta-copy">
             <h2>心中已有项目构想</h2>
@@ -498,21 +529,21 @@ function buildHome() {
     </div>`).join('');
 
   const stepsHtml = steps.map((s, idx) => `<div class="step" data-reveal>
-      <div class="step-top"><span class="step-num">0${idx + 1}</span><span class="step-icon">${icon(s.icon, 18)}</span></div>
+      <div class="step-top"><span class="step-num">0${idx + 1}</span><span class="step-icon">${icon(s.icon, 20)}</span></div>
       <h3>${s.title}</h3>
       <p>${s.description}</p>
     </div>`).join('');
 
   const experienceHtml = experience.map((e) => `<li class="timeline-item">
       <p class="timeline-period">${e.period}</p>
-      <h4>${e.title} <span class="timeline-org">${e.org}</span></h4>
+      <h4>${e.title} <span class="timeline-org">· ${e.org}</span></h4>
       <p class="timeline-desc">${e.description}</p>
     </li>`).join('');
 
   const quoteCard = (t, large) => {
     const initials = t.name.split(' ').map((w) => w[0]).join('').slice(0, 2);
     return `<figure class="quote-card${large ? ' is-large' : ''}" data-reveal>
-      ${large ? '<span class="quote-mark" aria-hidden="true">“</span>' : ''}
+      ${large ? `<span class="quote-mark" aria-hidden="true">${icon('quote', 36)}</span>` : ''}
       <blockquote>${esc(t.quote)}</blockquote>
       <figcaption>
         <span class="quote-avatar">${initials}</span>
@@ -523,15 +554,20 @@ function buildHome() {
   const testimonialsHtml = quoteCard(testimonials[0], true);
   const smallQuotes = testimonials.slice(1).map((t) => quoteCard(t, false)).join('');
 
+  const storeFeatured = storeProducts.filter((x) => !x.slug.startsWith('demo-'));
+  const storeTrack = storeFeatured.map((x) => storeCard(x, p)).join('');
+  const storeRowA = storeFeatured.slice(0, 5).map((x) => storeCard(x, p, { small: true })).join('');
+  const storeRowB = storeFeatured.slice(5).map((x) => storeCard(x, p, { small: true })).join('');
+
   const pricingHtml = pricing.map((plan) => `<div class="price-card${plan.highlight ? ' is-highlight' : ''}" data-reveal>
       <div class="price-head">
         <h3>${plan.name}</h3>
         ${plan.badge ? `<span class="price-badge">${plan.badge}</span>` : ''}
       </div>
       <p class="price-desc">${plan.description}</p>
-      <div class="price"><span class="price-amount">${plan.price}</span><span class="price-unit">${plan.unit}</span></div>
-      <ul class="price-features">${plan.features.map((f) => `<li>${icon('circle-check', 16)}<span>${f}</span></li>`).join('')}</ul>
-      <a class="btn ${plan.highlight ? 'btn-primary' : 'btn-secondary'} btn-block" href="${p}contact/index.html?plan=${encodeURIComponent(plan.plan)}">${plan.cta}</a>
+      <div class="price"><span class="price-amount">${plan.price}</span><span class="price-billing"><span class="price-period">&nbsp;</span><span class="price-unit">${plan.unit}</span></span></div>
+      <ul class="price-features">${plan.features.map((f) => `<li>${icon('circle-check', 20)}<span>${f}</span></li>`).join('')}</ul>
+      <a class="btn ${plan.highlight ? 'btn-primary' : 'btn-secondary'} btn-block" href="${p}store/${plan.slug}/index.html?buy=1">${plan.cta}</a>
     </div>`).join('');
 
   const postsHtml = posts.slice(0, 3).map((x) => postRow(x, p)).join('');
@@ -542,15 +578,15 @@ function buildHome() {
     </details>`).join('');
 
   const aboutSocials = contacts.map((c) => {
-    const inner = c.icon === 'telegram' ? brand('telegram', 18) : c.icon === 'signal' ? brand('signal', 18) : icon('mail', 18);
+    const inner = c.icon === 'telegram' ? brand('telegram', 20) : c.icon === 'signal' ? brand('signal', 20) : icon('mail', 20);
     return `<a class="about-social" href="${c.url}" aria-label="${c.label}" title="${c.label}"${c.url.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${inner}</a>`;
   }).join('');
 
   const body = `
   <section class="hero">
-    <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
     <div class="hero-grid" aria-hidden="true"></div>
     <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-terminal" aria-hidden="true"><canvas class="hero-terminal-canvas"></canvas></div>
     <div class="container hero-inner">
       <div class="hero-badges">
         <span class="hero-avatar-wrap"><img class="hero-avatar" src="assets/avatar.jpg" alt="矮子技术的头像" width="36" height="36"></span>
@@ -560,7 +596,7 @@ function buildHome() {
       <h1 class="hero-title"><span>${site.name}</span><span class="text-shimmer">${site.title}</span></h1>
       <p class="hero-bio">${site.bio}</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="projects/index.html">查看项目${icon('arrow-right', 16)}</a>
+        <a class="btn btn-primary" href="projects/index.html">查看项目${icon('arrow-right', 20)}</a>
         <a class="btn btn-secondary" href="contact/index.html">联系我</a>
       </div>
       <div class="hero-stack">${marquee(skills, 'hero-stack-marquee')}</div>
@@ -582,6 +618,22 @@ function buildHome() {
     <div class="container">
       ${sectionHeadSplit('精选作品', '特色项目', '我设计、制造并交付生产的部分产品。', { label: '查看所有项目', href: 'projects/index.html' })}
       <div class="featured-grid">${featuredHtml}</div>
+    </div>
+  </section>
+
+  <section class="section section-muted store-home" id="store">
+    <div class="container">
+      ${sectionHeadCenter('店铺', '精选商品', '源代码、工具和服务。支持 USDT 支付。')}
+      <div class="store-home-desktop">
+        <div class="store-home-marquee"><div class="store-home-track">${storeTrack}${storeTrack}</div></div>
+      </div>
+      <div class="store-home-mobile">
+        <div class="store-home-marquee"><div class="store-home-track">${storeRowA}${storeRowA}</div></div>
+        <div class="store-home-marquee"><div class="store-home-track">${storeRowB}${storeRowB}</div></div>
+      </div>
+      <div class="store-home-more">
+        <a class="btn btn-secondary" href="${p}store/index.html">查看所有产品${icon('arrow-right', 20)}</a>
+      </div>
     </div>
   </section>
 
@@ -631,8 +683,8 @@ function buildHome() {
       ${sectionHeadCenter('技术栈', '技能', '我在后端、前端和基础设施方面使用的技术。')}
     </div>
     <div class="skills-marquees">
-      ${skillMarquee(skills.slice(0, 15))}
-      ${skillMarquee(skills.slice(15), 'is-reverse')}
+      ${skillMarquee(skills.slice(0, 14))}
+      ${skillMarquee(skills.slice(14), 'is-reverse')}
     </div>
   </section>
 
@@ -655,7 +707,7 @@ function buildHome() {
 
   <section class="section" id="blog">
     <div class="container">
-      ${sectionHead('博客', '最新文章', null, { label: '查看所有文章', href: 'blog/index.html' })}
+      ${sectionHead('博客', '最新文章', null, { label: '查看全部文章', href: 'blog/index.html' })}
       <div class="post-list">${postsHtml}</div>
     </div>
   </section>
@@ -665,7 +717,7 @@ function buildHome() {
       <div class="faq-side" data-reveal>
         <p class="eyebrow">常见问题</p>
         <h2>常见问题解答</h2>
-        <a class="btn btn-secondary" href="contact/index.html">联系我${icon('arrow-right', 15)}</a>
+        <a class="btn btn-secondary" href="contact/index.html">联系我${icon('arrow-right', 20)}</a>
       </div>
       <div class="faq-list">${faqHtml}</div>
     </div>
@@ -680,7 +732,6 @@ function buildHome() {
     active: 'home',
     page: 'home',
     body,
-    scripts: `<script>window.HERO_LINES=${JSON.stringify(heroTerminalLines)};</script>`,
   });
 }
 
@@ -1033,6 +1084,7 @@ function buildContact() {
         <div class="contact-form-card" data-reveal>
           <h2>发送消息</h2>
           <form class="contact-form" id="contact-form" novalidate>
+            <input class="hp-field" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="field">
               <label for="cf-name">姓名<span class="req">*</span></label>
               <input id="cf-name" name="name" type="text" autocomplete="name" placeholder="你的名字">
@@ -1103,6 +1155,284 @@ function buildContact() {
 }
 
 /* ------------------------------------------------------------------ */
+/* Store                                                               */
+/* ------------------------------------------------------------------ */
+
+const SORT_OPTIONS = [
+  ['recommended', '推荐'],
+  ['latest', '最新'],
+  ['price-asc', '价格：从低到高'],
+  ['price-desc', '价格：从高到低'],
+  ['sales', '畅销'],
+];
+
+function telegramConsultUrl(prod) {
+  const tg = contacts.find((c) => c.icon === 'telegram');
+  const base = tg ? tg.url : 'https://t.me/aizidage1';
+  const text = '您好，我想咨询: ' + prod.title + '\nhttps://laipiaozii.com/store/' + prod.slug;
+  return base + '?text=' + encodeURIComponent(text);
+}
+
+function storeCard(prod, p, opts = {}) {
+  const href = `${p}store/${prod.slug}/index.html`;
+  const search = [prod.title, prod.desc, prod.tag, prod.badge, ...prod.tags].join(' ');
+  return `<a class="store-card${opts.small ? ' store-card-sm' : ''}" href="${href}" data-category="${esc(prod.category)}" data-price-value="${prod.price}" data-sold="${prod.sold || 0}" data-search="${esc(search)}">
+    <span class="store-media" aria-hidden="true"><span class="store-media-tile">${icon('package', 32)}</span></span>
+    <span class="store-card-body">
+      <span class="store-card-meta">
+        <span class="store-badge">${icon(prod.badge === '自动发货' ? 'bolt' : 'handshake', 12)}<span>${esc(prod.badge)}</span></span>
+        <span class="store-cat">/ ${esc(prod.tag)}</span>
+      </span>
+      <span class="store-card-title">${esc(prod.title)}</span>
+      <span class="store-card-desc">${esc(prod.desc)}</span>
+      <span class="store-card-foot">
+        <span class="store-price-row">
+          <span class="store-price">${prod.price}</span><span class="store-currency">USDT</span>${prod.oldPrice ? `<span class="store-old">${prod.oldPrice}</span>` : ''}
+        </span>
+        <span class="store-arrow">${icon('arrow-up-right', 20)}</span>
+      </span>
+    </span>
+  </a>`;
+}
+
+function storeFilters(active) {
+  return storeCategories.map((c) => `<a class="store-chip${c.key === active ? ' is-active' : ''}" href="?${c.key === 'all' ? '' : `category=${c.key}`}" data-store-filter="${c.key}">${c.key === 'all' ? '' : icon(c.icon, 16)}${esc(c.label)} <span class="store-chip-count">${c.count}</span></a>`).join('');
+}
+
+function storePager(totalPages) {
+  return `<nav class="store-pager" aria-label="分页">
+    <div class="store-pager-desktop">
+      <button class="pager-btn" type="button" data-page-first aria-label="第一页">${icon('chevrons-left', 20)}</button>
+      <button class="pager-btn" type="button" data-page-prev aria-label="上一页">${icon('chevron-left', 20)}</button>
+      <span class="pager-nums" data-pager-nums></span>
+      <button class="pager-btn" type="button" data-page-next aria-label="下一页">${icon('chevron-right', 20)}</button>
+      <button class="pager-btn" type="button" data-page-last aria-label="最后一页">${icon('chevrons-right', 20)}</button>
+      <form class="pager-jump" data-pager-jump>
+        <input type="text" inputmode="numeric" maxlength="3" placeholder="1" aria-label="页">
+        <span>/ <span data-page-total>${totalPages}</span></span>
+        <button type="submit">跳转</button>
+      </form>
+    </div>
+    <div class="store-pager-mobile">
+      <button class="pager-btn pager-text" type="button" data-page-prev>${icon('chevron-left', 20)}<span>上一页</span></button>
+      <span class="pager-jump-mobile"><input type="text" inputmode="numeric" maxlength="3" aria-label="页" value="1"><span>/ <span data-page-total>${totalPages}</span></span></span>
+      <button class="pager-btn pager-text" type="button" data-page-next><span>下一页</span>${icon('chevron-right', 20)}</button>
+    </div>
+  </nav>`;
+}
+
+function buildStoreIndex() {
+  const p = '../';
+  const perPage = 16;
+  const totalPages = Math.ceil(storeProducts.length / perPage);
+  const body = `
+  <section class="store-index">
+    <div class="container">
+      <div class="store-hero">
+        <h1>店铺</h1>
+        <p>源代码、工具和服务。支持 USDT 支付。</p>
+      </div>
+      <div class="store-toolbar">
+        <div class="store-search">
+          ${icon('search', 20)}
+          <input id="store-search" type="search" placeholder="搜索产品" autocomplete="off" maxlength="50" aria-label="搜索产品">
+        </div>
+        <div class="store-sort" data-store-sort>
+          <button class="store-sort-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="排序">
+            <span class="store-sort-icon">${icon('arrow-up-down', 20)}</span>
+            <span class="store-sort-value" data-sort-value>推荐</span>
+            <span class="store-sort-chevron">${icon('chevron', 20)}</span>
+          </button>
+          <div class="store-sort-menu" role="listbox" hidden>
+            ${SORT_OPTIONS.map(([val, label], i) => `<button class="store-sort-option${i === 0 ? ' is-active' : ''}" type="button" role="option" aria-selected="${i === 0}" data-sort="${val}">${icon('check', 14)}<span>${label}</span></button>`).join('')}
+          </div>
+        </div>
+      </div>
+      <div class="store-chips">${storeFilters('all')}</div>
+      <div class="store-grid" id="store-grid">${storeProducts.map((x) => storeCard(x, p)).join('')}</div>
+      <p class="store-empty" id="store-empty" hidden>没有找到匹配的产品。</p>
+      ${storePager(totalPages)}
+      <section class="store-orders">
+        <div class="store-orders-head">
+          <p>/ 我的订单</p>
+          <a href="${p}store/lookup/index.html">${icon('search', 16)}找回订单</a>
+        </div>
+        <p class="store-orders-hint">订单链接丢了？用订单号和下单时填写的联系方式找回。</p>
+      </section>
+    </div>
+  </section>`;
+  return layout({
+    title: `店铺 · ${site.name}`,
+    description: '源代码、工具和服务。支持 USDT 支付。',
+    p,
+    active: 'store',
+    page: 'store',
+    body,
+  });
+}
+
+function checkoutDialog(p) {
+  return `<div class="checkout" id="checkout" hidden>
+  <div class="checkout-backdrop" data-checkout-close></div>
+  <div class="checkout-panel" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+    <div class="checkout-head">
+      <div>
+        <h2 id="checkout-title">结算</h2>
+        <p data-checkout-product></p>
+      </div>
+      <button class="checkout-close" type="button" aria-label="关闭" data-checkout-close>${icon('close', 20)}</button>
+    </div>
+    <div class="checkout-body">
+      <form class="checkout-form" id="checkout-form" novalidate>
+        <input class="hp-field" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="checkout-section">
+          <p class="checkout-label">支付网络</p>
+          <div class="checkout-pay">
+            <button class="pay-option is-active" type="button"><span class="pay-radio"><i></i></span><span class="pay-name">USDT-TRC20</span><span class="pay-net">Tron</span></button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="checkout-contact">电子邮件或 Telegram<span class="req">*</span></label>
+          <p class="field-hint">用于接收订单和交付信息</p>
+          <input id="checkout-contact" name="contact" type="text" autocomplete="off" maxlength="200" placeholder="you@example.com / @username">
+          <p class="field-error" data-error-for="contact"></p>
+        </div>
+        <div class="field">
+          <label for="checkout-note">备注（可选）</label>
+          <textarea id="checkout-note" name="note" rows="3" maxlength="1000"></textarea>
+        </div>
+        <div class="checkout-coupon">
+          <button class="coupon-toggle" type="button" data-coupon-toggle>${icon('tag', 16)}有优惠码？</button>
+          <div class="coupon-row" hidden>
+            <input class="coupon-input" type="text" maxlength="40" placeholder="优惠码" aria-label="优惠码">
+            <button class="btn btn-secondary" type="button" data-coupon-apply>应用</button>
+          </div>
+        </div>
+        <div class="checkout-foot">
+          <div>
+            <p class="checkout-total-label">合计</p>
+            <p class="checkout-total"><span data-checkout-price>0.00</span> <span class="store-currency">USDT</span></p>
+          </div>
+          <button class="btn btn-primary check-pay" type="submit">继续付款${icon('arrow-right', 20)}</button>
+        </div>
+      </form>
+      <div class="checkout-success" hidden>
+        <span class="checkout-success-icon">${icon('circle-check', 28)}</span>
+        <h3>订单已创建</h3>
+        <p>订单号 <strong data-order-id></strong></p>
+        <p>付款信息将发送至 <strong data-order-contact></strong></p>
+        <div class="checkout-payinfo">
+          <p class="checkout-label">收款地址（USDT-TRC20）</p>
+          <div class="pay-address"><code>${PAYMENT_ADDRESS}</code><button class="pay-copy" type="button" data-copy-address>复制</button></div>
+          <p class="checkout-paynote">请只用此网络转入准确金额，转账后几分钟内自动确认。</p>
+        </div>
+        <a class="btn btn-primary btn-block" href="${p}store/lookup/index.html">找回订单</a>
+        <button class="btn btn-secondary btn-block" type="button" data-checkout-close>关闭</button>
+      </div>
+    </div>
+  </div>
+</div>`;
+}
+
+function buildStoreDetail(prod) {
+  const p = '../../';
+  const related = storeProducts.filter((x) => x.category === prod.category && x.slug !== prod.slug).slice(0, 4);
+  const sectionsHtml = prod.sections.map((sec) => `<h2>${esc(sec.title)}</h2>` +
+    (sec.type === 'list'
+      ? `<ul>${sec.items.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`
+      : `<p>${esc(sec.text)}</p>`)).join('');
+  const demoHtml = prod.demo
+    ? `<h2>Demo</h2>${prod.slug === 'demo-nft-market' ? '<p>Demo product for pagination.</p>' : ''}`
+    : '';
+  const perks = `<li>${icon('bolt', 16)}<span>${esc(prod.deliveryHint)}</span></li>
+    <li>${icon('shield', 16)}<span>无需注册账户，使用 USDT 支付</span></li>
+    ${prod.sold ? `<li>${icon('box', 16)}<span>销量 ${prod.sold}</span></li>` : ''}`;
+
+  const body = `
+  <section class="store-detail">
+    <div class="container">
+      <a class="back-link store-back" href="${p}store/index.html">${icon('arrow-left', 20)}店铺</a>
+      <div class="store-layout">
+        <article class="store-main">
+          <ul class="store-tags">${prod.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+          <h1>${esc(prod.title)}</h1>
+          <p class="store-desc">${esc(prod.desc)}</p>
+          <div class="store-cover" aria-hidden="true"><span class="store-media-tile">${icon('package', 32)}</span></div>
+          <div class="store-prose prose">${sectionsHtml}${demoHtml}</div>
+        </article>
+        <aside class="store-aside">
+          <div class="store-panel">
+            <p class="store-panel-label">/ 价格</p>
+            <div class="store-panel-price">
+              <span class="store-panel-amount">${prod.price}</span>
+              <span class="store-currency">USDT</span>
+              ${prod.oldPrice ? `<span class="store-old">${prod.oldPrice}</span>` : ''}
+            </div>
+            <ul class="store-perks">${perks}</ul>
+            <button class="btn btn-primary store-buy" type="button" data-buy data-product="${esc(prod.slug)}" data-title="${esc(prod.title)}" data-price="${prod.price}">${icon('bag', 20)}立即购买</button>
+            <a class="btn btn-secondary store-consult" href="${esc(telegramConsultUrl(prod))}" target="_blank" rel="noopener noreferrer">${brand('telegram', 20)}购买前咨询</a>
+            <div class="store-pay"><span>USDT-TRC20</span></div>
+          </div>
+        </aside>
+      </div>
+      <section class="store-related">
+        <div class="store-related-head">
+          <h2>您可能也喜欢</h2>
+          <a href="${p}store/index.html">查看全部${icon('arrow-right', 20)}</a>
+        </div>
+        <div class="store-related-grid">${related.map((x) => storeCard(x, p, { small: true })).join('')}</div>
+      </section>
+    </div>
+  </section>
+  ${checkoutDialog(p)}`;
+  return layout({
+    title: `${prod.title} · 店铺 · ${site.name}`,
+    description: prod.desc,
+    p,
+    active: 'store',
+    page: 'store-detail',
+    body,
+  });
+}
+
+function buildStoreLookup() {
+  const p = '../../';
+  const body = `
+  <section class="store-lookup">
+    <div class="container">
+      <div class="lookup-inner">
+        <a class="back-link store-back" href="${p}store/index.html">${icon('arrow-left', 20)}店铺</a>
+        <h1>找回订单</h1>
+        <p class="lookup-desc">订单链接丢了？用订单号和下单时填写的联系方式找回。</p>
+        <form class="lookup-form" id="lookup-form" novalidate>
+          <div class="field">
+            <label for="lookup-order">订单号<span class="req">*</span></label>
+            <input id="lookup-order" name="order" type="text" autocomplete="off" maxlength="40" placeholder="SP2612121200001234" class="mono-input">
+            <p class="field-error" data-error-for="order"></p>
+          </div>
+          <div class="field">
+            <label for="lookup-contact">电子邮件或 Telegram<span class="req">*</span></label>
+            <p class="field-hint">下单时填写的邮箱或 Telegram</p>
+            <input id="lookup-contact" name="contact" type="text" autocomplete="off" maxlength="200" placeholder="you@example.com / @username">
+            <p class="field-error" data-error-for="contact"></p>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit">${icon('search', 20)}找回订单</button>
+        </form>
+        <div class="lookup-result" id="lookup-result" hidden></div>
+      </div>
+    </div>
+  </section>`;
+  return layout({
+    title: `找回订单 · 店铺 · ${site.name}`,
+    description: '订单链接丢了？用订单号和下单时填写的联系方式找回。',
+    p,
+    active: 'store',
+    page: 'store-lookup',
+    body,
+  });
+}
+
+/* ------------------------------------------------------------------ */
 /* 404 + search index                                                  */
 /* ------------------------------------------------------------------ */
 
@@ -1137,6 +1467,8 @@ function buildSearchIndex() {
     { type: '页面', title: '首页', description: site.bio, url: 'index.html', icon: 'dashboard' },
     { type: '页面', title: '项目', description: '我为生产环境构建的产品和系统。', url: 'projects/index.html', icon: 'dashboard' },
     { type: '页面', title: '文档', description: '每款产品均提供使用指南和参考资料。', url: 'docs/index.html', icon: 'file' },
+    { type: '页面', title: '店铺', description: '源代码、工具和服务。支持 USDT 支付。', url: 'store/index.html', icon: 'store' },
+    { type: '页面', title: '找回订单', description: '订单链接丢了？用订单号和下单时填写的联系方式找回。', url: 'store/lookup/index.html', icon: 'store' },
     { type: '页面', title: '博客', description: '关于构建和运行生产系统的注意事项。', url: 'blog/index.html', icon: 'file' },
     { type: '页面', title: '联系我们', description: '通过 Telegram、Signal 或邮件联系，或者直接发送消息。', url: 'contact/index.html', icon: 'mail' },
   ];
@@ -1145,6 +1477,10 @@ function buildSearchIndex() {
   }));
   posts.forEach((x) => items.push({
     type: '文章', title: x.title, description: x.summary, url: `blog/${x.slug}/index.html`, icon: 'file',
+  }));
+  storeProducts.forEach((x) => items.push({
+    type: '产品', title: x.title, description: x.desc, url: `store/${x.slug}/index.html`, icon: 'store',
+    keywords: [x.tag, ...x.tags, x.badge].join(' '),
   }));
   docsSlugs.forEach((slug) => {
     const proj = projects.find((x) => x.slug === slug);
@@ -1164,10 +1500,13 @@ function buildSearchIndex() {
 /* Build                                                               */
 /* ------------------------------------------------------------------ */
 
+let pageCount = 0;
+
 function writePage(relDir, html) {
   const dir = path.join(ROOT, relDir);
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'index.html'), html);
+  pageCount += 1;
 }
 
 fs.mkdirSync(path.join(ROOT, 'assets'), { recursive: true });
@@ -1183,10 +1522,13 @@ docsSlugs.forEach((slug) => {
 writePage('blog', buildBlogIndex());
 posts.forEach((post) => writePage(path.join('blog', post.slug), buildPost(post)));
 writePage('contact', buildContact());
+writePage('store', buildStoreIndex());
+storeProducts.forEach((prod) => writePage(path.join('store', prod.slug), buildStoreDetail(prod)));
+writePage('store/lookup', buildStoreLookup());
 fs.writeFileSync(path.join(ROOT, '404.html'), build404());
 
 fs.writeFileSync(path.join(ROOT, 'assets', 'search-index.js'), buildSearchIndex());
 fs.copyFileSync(path.join(__dirname, 'styles.css'), path.join(ROOT, 'assets', 'style.css'));
 fs.copyFileSync(path.join(__dirname, 'client.js'), path.join(ROOT, 'assets', 'app.js'));
 
-console.log('Built', 1 + 1 + projects.length + 1 + docsSlugs.length + 1 + posts.length + 1, 'pages');
+console.log('Built', pageCount, 'pages');

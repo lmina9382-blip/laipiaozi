@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta id="meta-theme-color" name="theme-color" content="#18181b">
+  <title>店铺 · 矮子技术</title>
+  <meta name="description" content="源代码、工具和服务。支持 USDT 支付。">
+  <meta property="og:title" content="店铺 · 矮子技术">
+  <meta property="og:description" content="源代码、工具和服务。支持 USDT 支付。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://laipiaozii.com/">
+  <meta property="og:image" content="https://laipiaozii.com/assets/og.svg">
+  <meta property="og:site_name" content="矮子技术">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="店铺 · 矮子技术">
+  <meta name="twitter:description" content="源代码、工具和服务。支持 USDT 支付。">
+  <meta name="twitter:image" content="https://laipiaozii.com/assets/og.svg">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/icon-180.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.bunny.net">
+  <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700|ibm-plex-mono:400,500" rel="stylesheet">
+  <script>(function(){try{document.documentElement.classList.add('js');var t=localStorage.getItem('laipiaozi-theme');var d=t?t!=='light':true;document.documentElement.classList.toggle('dark',d);}catch(e){document.documentElement.classList.add('dark')}})();</script>
+  <link rel="stylesheet" href="../assets/style.css">
+  
+</head>
+<body data-root="../" data-page="store">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+  <div class="container header-inner">
+    <div class="header-brand">
+      <a class="brand" href="../index.html" aria-label="矮子技术 — 首页">
+        <img class="brand-logo logo-light" src="../assets/logo-light.svg" alt="矮子技术" width="153" height="37">
+        <img class="brand-logo logo-dark" src="../assets/logo-dark.svg" alt="矮子技术" width="153" height="37">
+      </a>
+    </div>
+    <nav class="main-nav" aria-label="主导航"><a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../projects/index.html">项目</a><a class="nav-link" href="../docs/index.html">文档</a><a class="nav-link is-active" href="../store/index.html" aria-current="page">店铺</a><a class="nav-link" href="../blog/index.html">博客</a><a class="nav-link" href="../contact/index.html">联系我们</a></nav>
+    <div class="header-actions">
+      <button class="search-trigger" type="button" data-search-open aria-label="搜索">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-trigger-label">搜索...</span><span class="search-keys"><kbd>Ctrl</kbd><kbd>K</kbd></span>
+      </button>
+      <div class="lang-wrap" data-dropdown>
+        <button class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg><span>中文</span>
+        </button>
+        <div class="dropdown-menu" role="menu">
+          <button class="dropdown-item is-active" type="button" role="menuitem"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>中文</span></button>
+          <button class="dropdown-item" type="button" role="menuitem" data-lang-en><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg><span>English</span></button>
+        </div>
+      </div>
+      <button class="icon-btn theme-toggle" type="button" aria-label="切换主题" title="切换主题">
+        <span class="theme-icon theme-sun"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+        <span class="theme-icon theme-moon"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+      </button>
+      <div class="header-socials"><a class="icon-btn social-link" href="https://t.me/aizidage1" aria-label="Telegram" title="Telegram" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a><a class="icon-btn social-link" href="https://signal.me/" aria-label="Signal" title="Signal" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0q-.934 0-1.83.139l.17 1.111a11 11 0 0 1 3.32 0l.172-1.111A12 12 0 0 0 12 0M9.152.34A12 12 0 0 0 5.77 1.742l.584.961a10.8 10.8 0 0 1 3.066-1.27zm5.696 0-.268 1.094a10.8 10.8 0 0 1 3.066 1.27l.584-.962A12 12 0 0 0 14.848.34M12 2.25a9.75 9.75 0 0 0-8.539 14.459c.074.134.1.292.064.441l-1.013 4.338 4.338-1.013a.62.62 0 0 1 .441.064A9.7 9.7 0 0 0 12 21.75c5.385 0 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25m-7.092.068a12 12 0 0 0-2.59 2.59l.909.664a11 11 0 0 1 2.345-2.345zm14.184 0-.664.909a11 11 0 0 1 2.345 2.345l.909-.664a12 12 0 0 0-2.59-2.59M1.742 5.77A12 12 0 0 0 .34 9.152l1.094.268a10.8 10.8 0 0 1 1.269-3.066zm20.516 0-.961.584a10.8 10.8 0 0 1 1.27 3.066l1.093-.268a12 12 0 0 0-1.402-3.383M.138 10.168A12 12 0 0 0 0 12q0 .934.139 1.83l1.111-.17A11 11 0 0 1 1.125 12q0-.848.125-1.66zm23.723.002-1.111.17q.125.812.125 1.66c0 .848-.042 1.12-.125 1.66l1.111.172a12.1 12.1 0 0 0 0-3.662M1.434 14.58l-1.094.268a12 12 0 0 0 .96 2.591l-.265 1.14 1.096.255.36-1.539-.188-.365a10.8 10.8 0 0 1-.87-2.35m21.133 0a10.8 10.8 0 0 1-1.27 3.067l.962.584a12 12 0 0 0 1.402-3.383zm-1.793 3.848a11 11 0 0 1-2.345 2.345l.664.909a12 12 0 0 0 2.59-2.59zm-19.959 1.1L.357 21.48a1.8 1.8 0 0 0 2.162 2.161l1.954-.455-.256-1.095-1.953.455a.675.675 0 0 1-.81-.81l.454-1.954zm16.832 1.769a10.8 10.8 0 0 1-3.066 1.27l.268 1.093a12 12 0 0 0 3.382-1.402zm-10.94.213-1.54.36.256 1.095 1.139-.266c.814.415 1.683.74 2.591.961l.268-1.094a10.8 10.8 0 0 1-2.35-.869zm3.634 1.24-.172 1.111a12.1 12.1 0 0 0 3.662 0l-.17-1.111q-.812.125-1.66.125a11 11 0 0 1-1.66-.125"/></svg></a><a class="icon-btn social-link" href="mailto:aipiaozi1@gmail.com" aria-label="Email" title="Email"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/></svg></a></div>
+      <button class="icon-btn menu-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+        <span class="menu-icon menu-open"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span>
+        <span class="menu-icon menu-close"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav class="mobile-nav" aria-label="移动导航"><a class="mobile-nav-link" href="../index.html">首页<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><a class="mobile-nav-link" href="../projects/index.html">项目<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><a class="mobile-nav-link" href="../docs/index.html">文档<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><a class="mobile-nav-link is-active" href="../store/index.html" aria-current="page">店铺<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><a class="mobile-nav-link" href="../blog/index.html">博客<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><a class="mobile-nav-link" href="../contact/index.html">联系我们<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></nav>
+    <div class="mobile-menu-foot">
+      <div class="mobile-socials"><a class="icon-btn social-link" href="https://t.me/aizidage1" aria-label="Telegram" title="Telegram" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a><a class="icon-btn social-link" href="https://signal.me/" aria-label="Signal" title="Signal" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0q-.934 0-1.83.139l.17 1.111a11 11 0 0 1 3.32 0l.172-1.111A12 12 0 0 0 12 0M9.152.34A12 12 0 0 0 5.77 1.742l.584.961a10.8 10.8 0 0 1 3.066-1.27zm5.696 0-.268 1.094a10.8 10.8 0 0 1 3.066 1.27l.584-.962A12 12 0 0 0 14.848.34M12 2.25a9.75 9.75 0 0 0-8.539 14.459c.074.134.1.292.064.441l-1.013 4.338 4.338-1.013a.62.62 0 0 1 .441.064A9.7 9.7 0 0 0 12 21.75c5.385 0 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25m-7.092.068a12 12 0 0 0-2.59 2.59l.909.664a11 11 0 0 1 2.345-2.345zm14.184 0-.664.909a11 11 0 0 1 2.345 2.345l.909-.664a12 12 0 0 0-2.59-2.59M1.742 5.77A12 12 0 0 0 .34 9.152l1.094.268a10.8 10.8 0 0 1 1.269-3.066zm20.516 0-.961.584a10.8 10.8 0 0 1 1.27 3.066l1.093-.268a12 12 0 0 0-1.402-3.383M.138 10.168A12 12 0 0 0 0 12q0 .934.139 1.83l1.111-.17A11 11 0 0 1 1.125 12q0-.848.125-1.66zm23.723.002-1.111.17q.125.812.125 1.66c0 .848-.042 1.12-.125 1.66l1.111.172a12.1 12.1 0 0 0 0-3.662M1.434 14.58l-1.094.268a12 12 0 0 0 .96 2.591l-.265 1.14 1.096.255.36-1.539-.188-.365a10.8 10.8 0 0 1-.87-2.35m21.133 0a10.8 10.8 0 0 1-1.27 3.067l.962.584a12 12 0 0 0 1.402-3.383zm-1.793 3.848a11 11 0 0 1-2.345 2.345l.664.909a12 12 0 0 0 2.59-2.59zm-19.959 1.1L.357 21.48a1.8 1.8 0 0 0 2.162 2.161l1.954-.455-.256-1.095-1.953.455a.675.675 0 0 1-.81-.81l.454-1.954zm16.832 1.769a10.8 10.8 0 0 1-3.066 1.27l.268 1.093a12 12 0 0 0 3.382-1.402zm-10.94.213-1.54.36.256 1.095 1.139-.266c.814.415 1.683.74 2.591.961l.268-1.094a10.8 10.8 0 0 1-2.35-.869zm3.634 1.24-.172 1.111a12.1 12.1 0 0 0 3.662 0l-.17-1.111q-.812.125-1.66.125a11 11 0 0 1-1.66-.125"/></svg></a><a class="icon-btn social-link" href="mailto:aipiaozi1@gmail.com" aria-label="Email" title="Email"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/></svg></a></div>
+      <span class="mobile-lang"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> 中文</span>
+    </div>
+  </div>
+  <div class="menu-backdrop" data-menu-close hidden></div>
+</header>
+  <main id="main">
+  <section class="store-index">
+    <div class="container">
+      <div class="store-hero">
+        <h1>店铺</h1>
+        <p>源代码、工具和服务。支持 USDT 支付。</p>
+      </div>
+      <div class="store-toolbar">
+        <div class="store-search">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="store-search" type="search" placeholder="搜索产品" autocomplete="off" maxlength="50" aria-label="搜索产品">
+        </div>
+        <div class="store-sort" data-store-sort>
+          <button class="store-sort-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="排序">
+            <span class="store-sort-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 16 4 4 4-4M7 20V4M21 8l-4-4-4 4M17 4v16"/></svg></span>
+            <span class="store-sort-value" data-sort-value>推荐</span>
+            <span class="store-sort-chevron"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+          </button>
+          <div class="store-sort-menu" role="listbox" hidden>
+            <button class="store-sort-option is-active" type="button" role="option" aria-selected="true" data-sort="recommended"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>推荐</span></button><button class="store-sort-option" type="button" role="option" aria-selected="false" data-sort="latest"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>最新</span></button><button class="store-sort-option" type="button" role="option" aria-selected="false" data-sort="price-asc"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>价格：从低到高</span></button><button class="store-sort-option" type="button" role="option" aria-selected="false" data-sort="price-desc"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>价格：从高到低</span></button><button class="store-sort-option" type="button" role="option" aria-selected="false" data-sort="sales"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>畅销</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="store-chips"><a class="store-chip is-active" href="?" data-store-filter="all">全部 <span class="store-chip-count">28</span></a><a class="store-chip" href="?category=source-code" data-store-filter="source-code"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4M6 8l-4 4 4 4M14.5 4l-5 16"/></svg>网站源码 <span class="store-chip-count">13</span></a><a class="store-chip" href="?category=templates" data-store-filter="templates"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="7" x="3" y="3" rx="1"/><rect width="9" height="7" x="3" y="14" rx="1"/><rect width="5" height="7" x="16" y="14" rx="1"/></svg>模板与 UI <span class="store-chip-count">6</span></a><a class="store-chip" href="?category=services" data-store-filter="services"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>技术服务 <span class="store-chip-count">9</span></a></div>
+      <div class="store-grid" id="store-grid"><a class="store-card" href="../store/crypto-exchange-source/index.html" data-category="source-code" data-price-value="299.00" data-sold="0" data-search="交易所完整源码 现货 + 合约交易所完整源码，含后台与手机端。 Rust 自动发货 Rust Vue 3 Exchange">
+    <span class="store-media" aria-hidden="true"><span class="store-media-tile"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73zm1 .27V12"/><path d="M3.29 7 12 12l8.71-5M7.5 4.27l9 5.15"/></svg></span></span>
+    <span class="store-card-body">
+      <span class="store-card-meta">
+        <span class="store-badge"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"/></svg><span>自动发货</span></span>
+        <span class="store-cat">/ Rust</span>
+      </span>
+      <span class="store-card-title">交易所完整源码</span>
+      <span class="store-card-desc">现货 + 合约交易所完整源码，含后台与手机端。</span>
+      <span class="store-card-foot">
+        <span class="store-price-row">
+          <span class="store-price">299.00</span><span class="store-currency">USDT</span><span class="store-old">499.00</span>
+        </span>
+        <span class="store-arrow"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+      </span>
+    </span>
+  </a><a class="store-card" href="../store/multi-vendor-mall-source/index.html" data-category="source-code" data-price-value="199.00" data-sold="0" data-search="多商户商城源码 多商户商城，含商家中心、支付与物流。 Rust 自动发货 Rust Vue 3 E-commerce">
+    <span class="store-media" aria-hidden="true"><span class="store-media-tile"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73zm1 .27V12"/><path d="M3.29 7 12 12l8.71-5M7.5 4.27l9 5.15"/></svg></span></span>
+    <span class="store-card-body">
+      <span class="store-card-meta">
+        <span class="store-badge"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"/></svg><span>自动发货</span></span>
+        <span class="store-cat">/ Rust</span>
+      </span>
+      <span class="store-card-title">多商户商城源码</span>
+      <span class="store-card-desc">多商户商城，含商家中心、支付与物流。</span>
+      <span class="store-card-foot">
+        <span class="store-price-row">
+          <span class="store-price">199.00</span><span class="store-currency">USDT</span><span class="store-old">299.00</span>
+        </span>
+        <span class="store-arrow"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+      </span>
+    </span>
+  </a><a class="store-card" href="../store/order-task-platform-source/index.html" data-category="source-code" data-price-value="159.00" data-sold="0" data-search="任务刷单平台源码 会员任务、等级、佣金与代理体系。 Rust 自动发货 Rust Vue 3 Platform">
+    <span class="store-media" aria-hidden="true"><span class="store-media-tile"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73zm1 .27V12"/><path d="M3.29 7 12 12l8.71-5M7.5 4.27l9 5.15"/></svg></span></span>
+    <span class="store-card-body">
+      <span class="store-card-meta">
+        <span class="store-badge"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"/></svg><span>自动发货</span></span>
+        <span class="store-cat">/ Rust</span>
+      </span>
+      <span class="store-card-title">任务刷单平台源码</span>
+      <span class="store-card-desc">会员任务、等级、佣金与代理体系。</span>
+      <span class="store-card-foot">
+        <span class="store-price-row">
+          <span class="store-price">159.00</span><span class="store-currency">USDT</span><span class="store-old">259.00</span>
+        </span>
+        <span class="store-arrow"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+      </span>
+    </span>
+  </a><a class="store-card" href="../store/admin-dashboard-kit/index.html" data-category="templates" data-price-value="79.00" data-sold="0" data-search="后台管理系统模板 带权限、报表与日志的后台管理模板。 Vue 3 自动发货 Vue 3 Admin">
+    <span class="store-media" aria-hidden="true"><span class="store-media-tile"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73zm1 .27V12"/><path d="M3.29 7 12 12l8.71-5M7.5 4.27l9 5.15"/></svg></span></span>
+    <span class="store-card-body">
+      <span class="store-card-meta">
+        <span class="store-badge"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"/></svg><span>自动发货</span></span>
+        <span class="store-cat">/ Vue 3</span>
+      </span>
+      <span class="store-card-title">后台管理系统模板</span>
+      <span class="store-card-desc">带权限、报表与日志的后台管理模板。</span>
+      <span class="store-card-foot">
+        <span class="store-price-row">
+          <span class="store-price">79.00</span><span class="store-currency">USDT</span>
+        </span>
+        <span class="store-arrow"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+      </span>
+    </span>
+  </a><a class="store-card" href="../store/developer-landing-page/index.html" data-category="templates" data-price-value="49.00" data-sold="0" data-search="个人技术落地页源码 就是本站：作品、文档、博客与商店。 Vue 3 自动发货 Vue 3 Landing Page">
+    <span class="store-media" aria-hidden="true"><span class="store-media-tile"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73zm1 .27V12"/><path d="M3.29 7 12 12l8.71-5M7.5 4.27l9 5.15"/></svg></span></span>
+    <span class="store-card-body">
+      <span class="store-card-meta">
+        <span class="store-badge"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"/></svg><span>自动发货</span></span>
+        <span class="store-cat">/ Vue 3</span>
+      </span>
+      <span class="store-card-title">个人技术落地页源码</span>
+      <span class="store-card-desc">就是本站：作品、文档、博客与商店。</span>
+      <span class="store-card-foot">
+        <span class="store-price-row">
+          <span class="store-price">49.00</span><span class="store-currency">USDT</span><span class="store-old">79.00</span>
+        </span>
+        <span class="store-arrow"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+      </span>
+    </span>
+  </a><a class="store-card" href="../store/server-deployment/index.html" data-category="services" data-price-value="100.00" data-sold="0" data-search="服务器部署上线 帮你把项目部署到服务器，含 SSL 与备份。 Service 人工交付 Service DevOps">
+    <span class="store-media" aria-hidden="true"><span class="store-media-tile"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73zm1 .27V12"/><path d="M3.29 7 12 12l8.71-5M7.5 4.27l9 5.15"/></svg></span></span>
+    <span class="store-card-body">
+      <span class="store-card-meta">
+        <span class="store-badge"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3M3 4h8"/></svg><span>人工交付</span></span>
+        <span class="store-cat">/ Service</span>
+      </span>
+      <span class="store-card-title">服务器部署上线</span>
+      <span class="store-card-desc">帮你把项目部署到服务器，含 SSL 与备份。</span>
+      <span class="store-card-foot">
+        <span class="store-price-row">
+          <span class="store-price">100.00</span><span class="store-currency">USDT</span>
+        </span>
+        <span class="store-arrow"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+      </span>
+    </span>
+  </a><a class="store-card" href="../store/project-development/index.html" data-category="services" data-price-value="3000.00" data-sold="0" data-search="项目开发（起步价） 固定范围，从需求到上线。标价为起步价。 Service 人工交付 Service Development">
+    <span class="store-media" aria-hidden="true"><span class="store-media-tile"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73zm1 .27V12"/><path d="M3.29 7 12 12l8.71-5M7.5 4.27l9 5.15"/></svg></span></span>
+    <span class="store-card-body">
+      <span class="store-card-meta">
+        <span class="store-badge"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3M3 4h8"/></svg><span>人工交付</span></span>
+        <span class="store-cat">/ Service</span>
+      </span>
+      <span class="store-card-title">项目开发（起步价）</span>
+      <span class="store-card-desc">固定范围，从需求到上线。标价为起步价。</span>
+      <span class="store-card-foot">
+        <span class="store-price-row">
+          <span class="store-price">3000.00</span><span class="store-currency">USDT</span>
+        </span>
+        <span class="store-arrow"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+      </span>
+    </span>
+  </a><a class="store-card" href="../store/monthly-retainer/index.html" data-category="services" data-price-value="1500.00" data-sold="0" data-search="长期合作（按月） 持续开发与维护，按月合作。 Service 人工交付 Service Retainer">
+    <span class="store-media" aria-hidden="true"><span class="store-media-tile"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73zm1 .27V12"/><path d="M3.29 7 12 12l8.71-5M7.5 4.27l9 5.15"/></svg></span></span>
+    <span class="store-card-body">
+      <span class="store-card-meta">
+        <span class="store-badge"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3M3 4h8"/></svg><span>人工交付</span></span>
+        <span class="store-cat">/ Service</span>
+      </span>
+      <span class="store-card-title">长期合作（按月）</span>
+      <span class="store-card-desc">持续开发与维护，按月合作。</span>
+      <span class="store-card-foot">
+        <span class="store-price-row">
+          <span class="store-price">1500.00</span><span class="store-currency">USDT</span>
+        </span>
+        <span class="store-arrow"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+      </span>
+    </span>
+  </a><a class="store-card" href="../store/technical-consulting/index.html" data-category="services" data-price-value="80.00" data-sold="0" data-search="1 小时技术咨询 架构评审、问题排查或代码审计。 Service 人工交付 Service Consulting">
+    <span class="store-media" aria-hidden="true"><span class="store-media-tile"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73zm1 .27V12"/><path d="M3.29 7 12 12l8.71-5M7.5 4.27l9 5.15"/></svg></span></span>
+    <span class="store-card-body">
+      <span class="store-card-meta">
+        <span class="store-badge"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3M3 4h8"/></svg><span>人工交付</span></span>
+        <span class="store-cat">/ Service</span>
+      </span>
+      <span class="store-card-title">1 小时技术咨询</span>
+      <span class="store-card-desc">架构评审、问题排查或代码审计。</span>
+      <span class="store-card-foot">
+        <span class="store-price-row">
+          <span class="store-price">80.00</span><span class="store-currency">USDT</span>
+        </span>
+        <span class="store-arrow"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+      </span>
+    </span>
+  </a><a class="store-card" href="../store/custom-development/index.html" data-category="services" data-price-value="50.00" data-sold="0" data-search="定制开发 按需求定制开发功能，付款后我会主动联系你。 Service 人工交付 Service">
+    <span class="store-media" aria-hidden="true"><span class="store-media-tile"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73zm1 .27V12"/><path d="M3.29 7 12 12l8.71-5M7.5 4.27l9 5.15"/></svg></span></span>
+    <span class="store-card-body">
+      <span class="store-card-meta">
+        <span class="store-badge"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3M3 4h8"/></svg><span>人工交付</span></span>
+        <span class="store-cat">/ Service</span>
+      </span>
+      <span class="store-card-title">定制开发</span>
+      <span class="store-card-desc">按需求定制开发功能，付款后我会主动联系你。</span>
+      <span class="store-card-foot">
+        <span class="store-price-row">
+          <span class="store-price">50.00</span><span class="store-currency">USDT</span>
+        </span>
+        <span class="store-arrow"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+      </span>
+    </span>
+  </a><a class="store-card" href="../store/demo-nft-market/index.html" data-category="source-code" data-price-value="399.00" data-sold="3" data-search="NFT 交易市场源码 铸造、上架、交易 NFT，支持版税。 Source Code 自动发货 Source Code Web3">
+    <span class="store-media" aria-hidden="true"><span class="store-media-tile"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73zm1 .27V12"/><path d="M3.29 7 12 12l8.71-5M7.5 4.27l9 5.15"/></svg></span></span>
+    <span class="store-card-body">
+      <span class="store-card-meta">
+        <span class="store-badge"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"/></svg><span>自动发货</span></span>
+        <span class="store-cat">/ Source Code</span>
+      </span>
+      <span class="store-card-title">NFT 交易市场源码</span>
+      <span class="store-card-desc">铸造、上架、交易 NFT，支持版税。</span>
+      <span class="store-card-foot">
+        <span class="store-price-row">
+          <span class="store-price">399.00</span><span class="store-currency">USDT</span><span class="store-old">599.00</span>
+        </span>
+        <span class="store-arrow"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+      </span>
+    </span>
+  </a><a class="store-card" href="../store/demo-dex-swap/index.html" data-category="source-code" data-price-value="459.00" data-sold="1" data-search="去中心化兑换源码 AMM 兑换，含流动性池与挖矿。 Solidity 自动发货 Solidity Vue 3">
+    <span class="store-media" aria-hidden="true"><span class="store-media-tile"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73zm1 .27V12"/><path d="M3.29 7 12 12l8.71-5M7.5 4.27l9 5.15"/></svg></span></span>
+    <span class="store-card-body">
+      <span class="store-card-meta">
+        <span class="store-badge"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"/></svg><span>自动发货</span></span>
+        <span class="store-cat">/ Solidity</span>
+      </span>
+      <span class="store-card-title">去中心化兑换源码</span>
+      <span class="store-card-desc">AMM 兑换，含流动性池与挖矿。</span>
+      <span class="store-card-foot">
+        <span class="store-price-row">
+          <span class="store-price">459.00</span><span class="store-currency">USDT</span>
+        </span>
+        <span class="store-arrow"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+      </span>
+    </span>
+  </a><a class="store-card" href="../store/demo-wallet-app/index.html" data-category="source-code" data-price-value="699.00" data-sold="0" data-search="加密钱包 App 源码 多链钱包，支持 iOS 与安卓。 Flutter 自动发货 Flutter Web3">
+    <span class="store-media" aria-hidden="true"><span class="store-media-tile"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73zm1 .27V12"/><path d="M3.29 7 12 12l8.71-5M7.5 4.27l9 5.15"/></svg></span></span>
+    <span class="store-card-body">
+      <span class="store-card-meta">
+        <span class="store-badge"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"/></svg><span>自动发货</span></span>
+        <span class="store-cat">/ Flutter</span>
+      </span>
+      <span class="store-card-title">加密钱包 App 源码</span>
+      <span class="store-card-desc">多链钱包，支持 iOS 与安卓。</span>
+      <span class="store-card-foot">
+        <span class="store-price-row">
+          <span class="store-price">699.00</span><span class="store-currency">USDT</span><span class="store-old">899.00</span>
+        </span>
+        <span class="store-arrow"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+      </span>
+    </span>
+  </a><a class="store-card" href="../store/demo-otc-desk/index.html" data-category="source-code" data-price-value="329.00" data-sold="2" data-search="OTC 场外交易系统 P2P 广告、担保交易与申诉处理。 Rust 自动发货 Rust Vue 3">
+    <span class="store-media" aria-hidden="true"><span class="store-media-tile"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73zm1 .27V12"/><path d="M3.29 7 12 12l8.71-5M7.5 4.27l9 5.15"/></svg></span></span>
+    <span class="store-card-body">
+      <span class="store-card-meta">
+        <span class="store-badge"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"/></svg><span>自动发货</span></span>
+        <span class="store-cat">/ Rust</span>
+      </span>
+      <span class="store-card-title">OTC 场外交易系统</span>
+      <span class="store-card-desc">P2P 广告、担保交易与申诉处理。</span>
+      <span class="store-card-foot">
+        <span class="store-price-row">
+          <span class="store-price">329.00</span><span class="store-currency">USDT</span>
+        </span>
+        <span class="store-arrow"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+      </span>
+    </span>
+  </a><a class="store-card" href="../store/demo-payment-gateway/index.html" data-category="source-code" data-price-value="259.00" data-sold="5" data-search="USDT 支付网关 商户接口、回调通知与链上自动对账。 Rust 自动发货 Rust API">
+    <span class="store-media" aria-hidden="true"><span class="store-media-tile"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73zm1 .27V12"/><path d="M3.29 7 12 12l8.71-5M7.5 4.27l9 5.15"/></svg></span></span>
+    <span class="store-card-body">
+      <span class="store-card-meta">
+        <span class="store-badge"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"/></svg><span>自动发货</span></span>
+        <span class="store-cat">/ Rust</span>
+      </span>
+      <span class="store-card-title">USDT 支付网关</span>
+      <span class="store-card-desc">商户接口、回调通知与链上自动对账。</span>
+      <span class="store-card-foot">
+        <span class="store-price-row">
+          <span class="store-price">259.00</span><span class="store-currency">USDT</span><span class="store-old">359.00</span>
+        </span>
+        <span class="store-arrow"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+      </span>
+    </span>
+  </a><a class="store-card" href="../store/demo-shop-app/index.html" data-category="source-code" data-price-value="189.00" data-sold="7" data-search="电商 App 源码 uni-app 商城，含购物车与优惠券。 uni-app 自动发货 uni-app Mobile">
+    <span class="store-media" aria-hidden="true"><span class="store-media-tile"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73zm1 .27V12"/><path d="M3.29 7 12 12l8.71-5M7.5 4.27l9 5.15"/></svg></span></span>
+    <span class="store-card-body">
+      <span class="store-card-meta">
+        <span class="store-badge"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"/></svg><span>自动发货</span></span>
+        <span class="store-cat">/ uni-app</span>
+      </span>
+      <span class="store-card-title">电商 App 源码</span>
+      <span class="store-card-desc">uni-app 商城，含购物车与优惠券。</span>
+      <span class="store-card-foot">
+        <span class="store-price-row">
+          <span class="store-price">189.00</span><span class="store-currency">USDT</span>
+        </span>
+        <span class="store-arrow"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+      </span>
+    </span>
+  </a><a class="store-card" href="../store/demo-live-stream/index.html" data-category="source-code" data-price-value="799.00" data-sold="0" data-search="直播平台源码 直播间、礼物打赏与主播结算。 Source Code 自动发货 Source Code WebRTC">
+    <span class="store-media" aria-hidden="true"><span class="store-media-tile"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73zm1 .27V12"/><path d="M3.29 7 12 12l8.71-5M7.5 4.27l9 5.15"/></svg></span></span>
+    <span class="store-card-body">
+      <span class="store-card-meta">
+        <span class="store-badge"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"/></svg><span>自动发货</span></span>
+        <span class="store-cat">/ Source Code</span>
+      </span>
+      <span class="store-card-title">直播平台源码</span>
+      <span class="store-card-desc">直播间、礼物打赏与主播结算。</span>
+      <span class="store-card-foot">
+        <span class="store-price-row">
+          <span class="store-price">799.00</span><span class="store-currency">USDT</span><span class="store-old">999.00</span>
+        </span>
+        <span class="store-arrow"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+      </span>
+    </span>
+  </a><a class="store-card" href="../store/demo-im-chat/index.html" data-category="source-code" data-price-value="359.00" data-sold="4" data-search="即时通讯系统 单聊、群聊与文件传输。 Rust 自动发货 Rust WebSocket">
+    <span class="store-media" aria-hidden="true"><span class="store-media-tile"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73zm1 .27V12"/><path d="M3.29 7 12 12l8.71-5M7.5 4.27l9 5.15"/></svg></span></span>
+    <span class="store-card-body">
+      <span class="store-card-meta">
+        <span class="store-badge"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"/></svg><span>自动发货</span></span>
+        <span class="store-cat">/ Rust</span>
+      </span>
+      <span class="store-card-title">即时通讯系统</span>
+      <span class="store-card-desc">单聊、群聊与文件传输。</span>
+      <span class="store-card-foot">
+        <span class="store-price-row">
+          <span class="store-price">359.00</span><span class="store-currency">USDT</span>
+        </span>
+        <span class="store-arrow"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+      </span>
+    </span>
+  </a><a class="store-card" href="../store/demo-lottery/index.html" data-category="templates" data-price-value="99.00" data-sold="9" data-search="抽奖活动系统 大转盘、刮刮卡与奖品库存控制。 Vue 3 自动发货 Vue 3 Marketing">
+    <span class="store-media" aria-hidden="true"><span class="store-media-tile"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73zm1 .27V12"/><path d="M3.29 7 12 12l8.71-5M7.5 4.27l9 5.15"/></svg></span></span>
+    <span class="store-card-body">
+      <span class="store-card-meta">
+        <span class="store-badge"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"/></svg><span>自动发货</span></span>
+        <span class="store-cat">/ Vue 3</span>
+      </span>
+      <span class="store-card-title">抽奖活动系统</span>
+      <span class="store-card-desc">大转盘、刮刮卡与奖品库存控制。</span>
+      <span class="store-card-foot">
+        <span class="store-price-row">
+          <span class="store-price">99.00</span><span class="store-currency">USDT</span><span class="store-old">149.00</span>
+        </span>
+        <span class="store-arrow"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+      </span>
+    </span>
+  </a><a class="store-card" href="../store/demo-crm/index.html" data-category="source-code" data-price-value="149.00" data-sold="2" data-search="客户管理 CRM 线索、销售漏斗与业绩报表。 Vue 3 自动发货 Vue 3 Admin">
+    <span class="store-media" aria-hidden="true"><span class="store-media-tile"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73zm1 .27V12"/><path d="M3.29 7 12 12l8.71-5M7.5 4.27l9 5.15"/></svg></span></span>
+    <span class="store-card-body">
+      <span class="store-card-meta">
+        <span class="store-badge"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"/></svg><span>自动发货</span></span>
+        <span class="store-cat">/ Vue 3</span>
+      </span>
+      <span class="store-card-title">客户管理 CRM</span>
+      <span class="store-card-desc">线索、销售漏斗与业绩报表。</span>
+      <span class="store-card-foot">
+        <span class="store-price-row">
+          <span class="store-price">149.00</span><span class="store-currency">USDT</span>
+        </span>
+        <span class="store-arrow"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+      </span>
+    </span>
+  </a><a class="store-card" href="../store/demo-ticket/index.html" data-category="source-code" data-price-value="129.00" data-sold="1" data-search="工单客服系统 工单、时效规则与在线客服挂件。 Rust 自动发货 Rust Support">
+    <span class="store-media" aria-hidden="true"><span class="store-media-tile"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73zm1 .27V12"/><path d="M3.29 7 12 12l8.71-5M7.5 4.27l9 5.15"/></svg></span></span>
+    <span class="store-card-body">
+      <span class="store-card-meta">
+        <span class="store-badge"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"/></svg><span>自动发货</span></span>
+        <span class="store-cat">/ Rust</span>
+      </span>
+      <span class="store-card-title">工单客服系统</span>
+      <span class="store-card-desc">工单、时效规则与在线客服挂件。</span>
+      <span class="store-card-foot">
+        <span class="store-price-row">
+          <span class="store-price">129.00</span><span class="store-currency">USDT</span><span class="store-old">199.00</span>
+        </span>
+        <span class="store-arrow"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+      </span>
+    </span>
+  </a><a class="store-card" href="../store/demo-blog-theme/index.html" data-category="templates" data-price-value="29.00" data-sold="12" data-search="博客主题包 五套深色、浅色博客主题。 Theme 自动发货 Theme Tailwind">
+    <span class="store-media" aria-hidden="true"><span class="store-media-tile"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73zm1 .27V12"/><path d="M3.29 7 12 12l8.71-5M7.5 4.27l9 5.15"/></svg></span></span>
+    <span class="store-card-body">
+      <span class="store-card-meta">
+        <span class="store-badge"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"/></svg><span>自动发货</span></span>
+        <span class="store-cat">/ Theme</span>
+      </span>
+      <span class="store-card-title">博客主题包</span>
+      <span class="store-card-desc">五套深色、浅色博客主题。</span>
+      <span class="store-card-foot">
+        <span class="store-price-row">
+          <span class="store-price">29.00</span><span class="store-currency">USDT</span><span class="store-old">49.00</span>
+        </span>
+        <span class="store-arrow"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+      </span>
+    </span>
+  </a><a class="store-card" href="../store/demo-ui-kit/index.html" data-category="templates" data-price-value="59.00" data-sold="6" data-search="后台 UI 组件包 120+ 个后台常用组件。 Vue 3 自动发货 Vue 3 UI">
+    <span class="store-media" aria-hidden="true"><span class="store-media-tile"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73zm1 .27V12"/><path d="M3.29 7 12 12l8.71-5M7.5 4.27l9 5.15"/></svg></span></span>
+    <span class="store-card-body">
+      <span class="store-card-meta">
+        <span class="store-badge"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"/></svg><span>自动发货</span></span>
+        <span class="store-cat">/ Vue 3</span>
+      </span>
+      <span class="store-card-title">后台 UI 组件包</span>
+      <span class="store-card-desc">120+ 个后台常用组件。</span>
+      <span class="store-card-foot">
+        <span class="store-price-row">
+          <span class="store-price">59.00</span><span class="store-currency">USDT</span>
+        </span>
+        <span class="store-arrow"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+      </span>
+    </span>
+  </a><a class="store-card" href="../store/demo-tg-bot/index.html" data-category="templates" data-price-value="89.00" data-sold="8" data-search="Telegram 机器人套件 收款、群管理与管理员指令。 Rust 自动发货 Rust Telegram">
+    <span class="store-media" aria-hidden="true"><span class="store-media-tile"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73zm1 .27V12"/><path d="M3.29 7 12 12l8.71-5M7.5 4.27l9 5.15"/></svg></span></span>
+    <span class="store-card-body">
+      <span class="store-card-meta">
+        <span class="store-badge"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"/></svg><span>自动发货</span></span>
+        <span class="store-cat">/ Rust</span>
+      </span>
+      <span class="store-card-title">Telegram 机器人套件</span>
+      <span class="store-card-desc">收款、群管理与管理员指令。</span>
+      <span class="store-card-foot">
+        <span class="store-price-row">
+          <span class="store-price">89.00</span><span class="store-currency">USDT</span><span class="store-old">129.00</span>
+        </span>
+        <span class="store-arrow"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+      </span>
+    </span>
+  </a><a class="store-card" href="../store/demo-security-audit/index.html" data-category="services" data-price-value="300.00" data-sold="0" data-search="安全审计 代码与服务器安全检查，出具报告。 Service 人工交付 Service Security">
+    <span class="store-media" aria-hidden="true"><span class="store-media-tile"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73zm1 .27V12"/><path d="M3.29 7 12 12l8.71-5M7.5 4.27l9 5.15"/></svg></span></span>
+    <span class="store-card-body">
+      <span class="store-card-meta">
+        <span class="store-badge"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3M3 4h8"/></svg><span>人工交付</span></span>
+        <span class="store-cat">/ Service</span>
+      </span>
+      <span class="store-card-title">安全审计</span>
+      <span class="store-card-desc">代码与服务器安全检查，出具报告。</span>
+      <span class="store-card-foot">
+        <span class="store-price-row">
+          <span class="store-price">300.00</span><span class="store-currency">USDT</span>
+        </span>
+        <span class="store-arrow"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+      </span>
+    </span>
+  </a><a class="store-card" href="../store/demo-performance/index.html" data-category="services" data-price-value="200.00" data-sold="1" data-search="性能优化 数据库、缓存与接口响应优化。 Service 人工交付 Service Ops">
+    <span class="store-media" aria-hidden="true"><span class="store-media-tile"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73zm1 .27V12"/><path d="M3.29 7 12 12l8.71-5M7.5 4.27l9 5.15"/></svg></span></span>
+    <span class="store-card-body">
+      <span class="store-card-meta">
+        <span class="store-badge"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3M3 4h8"/></svg><span>人工交付</span></span>
+        <span class="store-cat">/ Service</span>
+      </span>
+      <span class="store-card-title">性能优化</span>
+      <span class="store-card-desc">数据库、缓存与接口响应优化。</span>
+      <span class="store-card-foot">
+        <span class="store-price-row">
+          <span class="store-price">200.00</span><span class="store-currency">USDT</span>
+        </span>
+        <span class="store-arrow"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+      </span>
+    </span>
+  </a><a class="store-card" href="../store/demo-migration/index.html" data-category="services" data-price-value="150.00" data-sold="2" data-search="服务器迁移 网站与数据库不停机迁移。 Service 人工交付 Service Ops">
+    <span class="store-media" aria-hidden="true"><span class="store-media-tile"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73zm1 .27V12"/><path d="M3.29 7 12 12l8.71-5M7.5 4.27l9 5.15"/></svg></span></span>
+    <span class="store-card-body">
+      <span class="store-card-meta">
+        <span class="store-badge"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3M3 4h8"/></svg><span>人工交付</span></span>
+        <span class="store-cat">/ Service</span>
+      </span>
+      <span class="store-card-title">服务器迁移</span>
+      <span class="store-card-desc">网站与数据库不停机迁移。</span>
+      <span class="store-card-foot">
+        <span class="store-price-row">
+          <span class="store-price">150.00</span><span class="store-currency">USDT</span><span class="store-old">200.00</span>
+        </span>
+        <span class="store-arrow"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+      </span>
+    </span>
+  </a><a class="store-card" href="../store/demo-monthly-care/index.html" data-category="services" data-price-value="120.00" data-sold="3" data-search="月度运维 每月监控、备份与小问题修复。 Service 人工交付 Service Support">
+    <span class="store-media" aria-hidden="true"><span class="store-media-tile"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73zm1 .27V12"/><path d="M3.29 7 12 12l8.71-5M7.5 4.27l9 5.15"/></svg></span></span>
+    <span class="store-card-body">
+      <span class="store-card-meta">
+        <span class="store-badge"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3M3 4h8"/></svg><span>人工交付</span></span>
+        <span class="store-cat">/ Service</span>
+      </span>
+      <span class="store-card-title">月度运维</span>
+      <span class="store-card-desc">每月监控、备份与小问题修复。</span>
+      <span class="store-card-foot">
+        <span class="store-price-row">
+          <span class="store-price">120.00</span><span class="store-currency">USDT</span>
+        </span>
+        <span class="store-arrow"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+      </span>
+    </span>
+  </a></div>
+      <p class="store-empty" id="store-empty" hidden>没有找到匹配的产品。</p>
+      <nav class="store-pager" aria-label="分页">
+    <div class="store-pager-desktop">
+      <button class="pager-btn" type="button" data-page-first aria-label="第一页"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17-5-5 5-5M18 17l-5-5 5-5"/></svg></button>
+      <button class="pager-btn" type="button" data-page-prev aria-label="上一页"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+      <span class="pager-nums" data-pager-nums></span>
+      <button class="pager-btn" type="button" data-page-next aria-label="下一页"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+      <button class="pager-btn" type="button" data-page-last aria-label="最后一页"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 17 5-5-5-5M13 17l5-5-5-5"/></svg></button>
+      <form class="pager-jump" data-pager-jump>
+        <input type="text" inputmode="numeric" maxlength="3" placeholder="1" aria-label="页">
+        <span>/ <span data-page-total>2</span></span>
+        <button type="submit">跳转</button>
+      </form>
+    </div>
+    <div class="store-pager-mobile">
+      <button class="pager-btn pager-text" type="button" data-page-prev><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>上一页</span></button>
+      <span class="pager-jump-mobile"><input type="text" inputmode="numeric" maxlength="3" aria-label="页" value="1"><span>/ <span data-page-total>2</span></span></span>
+      <button class="pager-btn pager-text" type="button" data-page-next><span>下一页</span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+    </div>
+  </nav>
+      <section class="store-orders">
+        <div class="store-orders-head">
+          <p>/ 我的订单</p>
+          <a href="../store/lookup/index.html"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>找回订单</a>
+        </div>
+        <p class="store-orders-hint">订单链接丢了？用订单号和下单时填写的联系方式找回。</p>
+      </section>
+    </div>
+  </section></main>
+  <div class="footer-divider" aria-hidden="true"></div>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© 2006-2026 laipiaozii.com</p>
+    <div class="footer-socials"><a class="icon-btn social-link" href="https://t.me/aizidage1" aria-label="Telegram" title="Telegram" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a><a class="icon-btn social-link" href="https://signal.me/" aria-label="Signal" title="Signal" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0q-.934 0-1.83.139l.17 1.111a11 11 0 0 1 3.32 0l.172-1.111A12 12 0 0 0 12 0M9.152.34A12 12 0 0 0 5.77 1.742l.584.961a10.8 10.8 0 0 1 3.066-1.27zm5.696 0-.268 1.094a10.8 10.8 0 0 1 3.066 1.27l.584-.962A12 12 0 0 0 14.848.34M12 2.25a9.75 9.75 0 0 0-8.539 14.459c.074.134.1.292.064.441l-1.013 4.338 4.338-1.013a.62.62 0 0 1 .441.064A9.7 9.7 0 0 0 12 21.75c5.385 0 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25m-7.092.068a12 12 0 0 0-2.59 2.59l.909.664a11 11 0 0 1 2.345-2.345zm14.184 0-.664.909a11 11 0 0 1 2.345 2.345l.909-.664a12 12 0 0 0-2.59-2.59M1.742 5.77A12 12 0 0 0 .34 9.152l1.094.268a10.8 10.8 0 0 1 1.269-3.066zm20.516 0-.961.584a10.8 10.8 0 0 1 1.27 3.066l1.093-.268a12 12 0 0 0-1.402-3.383M.138 10.168A12 12 0 0 0 0 12q0 .934.139 1.83l1.111-.17A11 11 0 0 1 1.125 12q0-.848.125-1.66zm23.723.002-1.111.17q.125.812.125 1.66c0 .848-.042 1.12-.125 1.66l1.111.172a12.1 12.1 0 0 0 0-3.662M1.434 14.58l-1.094.268a12 12 0 0 0 .96 2.591l-.265 1.14 1.096.255.36-1.539-.188-.365a10.8 10.8 0 0 1-.87-2.35m21.133 0a10.8 10.8 0 0 1-1.27 3.067l.962.584a12 12 0 0 0 1.402-3.383zm-1.793 3.848a11 11 0 0 1-2.345 2.345l.664.909a12 12 0 0 0 2.59-2.59zm-19.959 1.1L.357 21.48a1.8 1.8 0 0 0 2.162 2.161l1.954-.455-.256-1.095-1.953.455a.675.675 0 0 1-.81-.81l.454-1.954zm16.832 1.769a10.8 10.8 0 0 1-3.066 1.27l.268 1.093a12 12 0 0 0 3.382-1.402zm-10.94.213-1.54.36.256 1.095 1.139-.266c.814.415 1.683.74 2.591.961l.268-1.094a10.8 10.8 0 0 1-2.35-.869zm3.634 1.24-.172 1.111a12.1 12.1 0 0 0 3.662 0l-.17-1.111q-.812.125-1.66.125a11 11 0 0 1-1.66-.125"/></svg></a><a class="icon-btn social-link" href="mailto:aipiaozi1@gmail.com" aria-label="Email" title="Email"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/></svg></a></div>
+  </div>
+</footer>
+<button class="to-top" type="button" aria-label="回到顶部"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+  <div class="search-modal" id="search-modal" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-labelledby="search-title">
+    <h2 class="sr-only" id="search-title">搜索</h2>
+    <div class="search-input-row">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="search-input" type="text" placeholder="搜索项目、文档、文章…" autocomplete="off" spellcheck="false" aria-label="搜索关键词">
+      <kbd>Esc</kbd>
+    </div>
+    <div class="search-results" id="search-results"></div>
+    <div class="search-hint">
+      <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+      <span><kbd>Enter</kbd> 打开</span>
+      <span><kbd>Esc</kbd> 关闭</span>
+    </div>
+  </div>
+</div>
+  <div class="toast-wrap" id="toast-wrap" aria-live="polite" aria-atomic="true"></div>
+  <script src="../assets/search-index.js" defer></script>
+  
+  <script src="../assets/app.js" defer></script>
+</body>
+</html>

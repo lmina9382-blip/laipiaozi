@@ -5,6 +5,7 @@
   var page = (document.body && document.body.dataset.page) || '';
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var html = document.documentElement;
+  var PAYMENT_ADDRESS = 'TLuqQUBhVKe34TeRc7yCcxRrGtXWizRVbY';
 
   function $(sel, el) { return (el || document).querySelector(sel); }
   function $$(sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); }
@@ -778,6 +779,34 @@
 
     var submit = $('#contact-submit');
     var submitHtml = submit ? submit.innerHTML : '';
+    var contactEndpoint = 'https://formsubmit.co/ajax/aipiaozi1@gmail.com';
+
+    function sendMessage(values) {
+      var payload = {
+        name: values.name,
+        email: values.email,
+        subject: values.subject || '',
+        message: values.message,
+        _subject: 'laipiaozii.com 新留言：' + (values.subject || values.name),
+        _template: 'table',
+        _captcha: 'false'
+      };
+      var ctrl = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 20000);
+      return fetch(contactEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (data) {
+          if (!res.ok || String(data.success) !== 'true') {
+            throw new Error((data && data.message) || ('HTTP ' + res.status));
+          }
+          return data;
+        });
+      }).finally(function () { clearTimeout(timer); });
+    }
 
     function setError(name, message) {
       var input = form.elements[name];
@@ -827,20 +856,31 @@
         return;
       }
 
+      var honey = form.elements._honey ? form.elements._honey.value : '';
+      if (honey) {
+        form.reset();
+        refresh();
+        toast('消息已发送，我会尽快回复。');
+        return;
+      }
+
       if (submit) {
         submit.disabled = true;
         submit.textContent = '发送中…';
       }
 
-      window.setTimeout(function () {
+      sendMessage(values).then(function () {
+        form.reset();
+        refresh();
+        toast('消息已发送，我会尽快回复。');
+      }).catch(function () {
+        toast('发送失败，请稍后再试。');
+      }).finally(function () {
         if (submit) {
           submit.disabled = false;
           submit.innerHTML = submitHtml;
         }
-        form.reset();
-        refresh();
-        toast('消息已发送，我会尽快回复。');
-      }, 700);
+      });
     });
   }
 
@@ -849,54 +889,90 @@
   /* ---------------------------------------------------------------- */
 
   (function initTerminal() {
-    var canvas = $('#hero-canvas');
+    var canvas = $('.hero-terminal-canvas');
     if (!canvas) return;
-    var lines = window.HERO_LINES || [];
-    if (!lines.length) return;
-
     var ctx = canvas.getContext('2d');
-    var W = 0, H = 0, cols = [];
-    var raf = 0, running = false, last = 0;
-    var lineHeight = 20;
+    if (!ctx) return;
+
     var COL_W = 360;
-    var colors = { ink: '228, 228, 231' };
+    var LINE_H = 20;
+    var FONT = '13px ui-monospace, SFMono-Regular, Menlo, monospace';
+    var INK = '200, 240, 49';
+    var LINES = [
+      '$ ssh deploy@edge-01',
+      'connecting to 10.0.4.17:22 ...',
+      '[ OK ] handshake complete (ed25519)',
+      '$ ./deploy --zero-downtime',
+      'building release ............. done',
+      'uploading artifact 4.2 MB  ██████████ 100%',
+      '[ OK ] health check passed',
+      'switching traffic -> blue',
+      '0x7ffd3a10  4f 52 44 45 52 00 1a 9c  ORDER...',
+      '0x7ffd3a20  e3 01 7f 00 00 2c 88 41  ......,.A',
+      'sha256 9f2c1e7a4b0d...e01d  verified',
+      'GET /orders?page=1  200  3ms',
+      'ws: 1,284 clients online',
+      'tick 18,422/s  p99 1.8ms',
+      'cache hit ratio 98.7%',
+      '$ tail -f /var/log/edge.log',
+      'worker[3] ready',
+      'TLS 1.3 · h2 · brotli',
+      'backup snapshot #4127 stored',
+      '[WARN] retrying peer node-2 (1/3)',
+      '[ OK ] peer node-2 reconnected',
+      'migrations up to date',
+      '$ uptime',
+      'up 214 days, load 0.18 0.22 0.19',
+      '$ ping -c 1 gateway',
+      '64 bytes from 10.0.0.1: ttl=64 time=0.42 ms'
+    ];
 
-    function readColors() {
-      var cs = getComputedStyle(document.documentElement);
-      colors.ink = cs.getPropertyValue('--terminal-ink').trim() || colors.ink;
+    var cols = [];
+    var W = 0, H = 0, dpr = 1;
+    var raf = 0, running = false, last = 0;
+    var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+    function pick() {
+      return LINES[Math.floor(Math.random() * LINES.length)];
     }
 
-    function maxBuffer() {
-      return Math.max(1, Math.floor((H - 16) / lineHeight));
-    }
-
-    function pickLine() {
-      return lines[Math.floor(Math.random() * lines.length)];
-    }
-
-    function lineWeight(text) {
-      if (text.charAt(0) === '$') return 0.95;
-      if (text.indexOf('[ OK ]') === 0) return 0.85;
-      if (text.indexOf('[WARN]') === 0) return 0.75;
+    function brightness(line) {
+      if (line.indexOf('$') === 0) return 0.95;
+      if (line.indexOf('[ OK ]') === 0) return 0.85;
+      if (line.indexOf('[WARN]') === 0) return 0.75;
       return 0.5;
     }
 
-    function makeColumns() {
-      var layoutW = Math.max(W, window.innerWidth || W);
-      var count = Math.max(1, Math.ceil(layoutW / COL_W));
-      var colW = layoutW / count;
+    function paint(alpha) {
+      ctx.fillStyle = 'rgba(' + INK + ',' + alpha.toFixed(3) + ')';
+    }
+
+    function layout() {
+      var rect = canvas.parentElement.getBoundingClientRect();
+      W = Math.max(1, Math.round(rect.width));
+      H = Math.max(1, Math.round(rect.height));
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.font = FONT;
+      ctx.textBaseline = 'top';
+
+      var count = Math.max(1, Math.floor(W / COL_W));
+      var gap = (W - count * COL_W) / (count + 1);
+      var rows = Math.max(1, Math.floor((H - 16) / LINE_H));
       cols = [];
       for (var i = 0; i < count; i++) {
-        var x = i * colW;
-        var dim = count > 1 && Math.abs(x + colW / 2 - layoutW / 2) < layoutW * 0.22 ? 0.35 : 1;
-        var buffer = [];
-        var pre = Math.floor(Math.random() * maxBuffer());
-        for (var k = 0; k < pre; k++) buffer.push(pickLine());
+        var x = gap + i * (COL_W + gap) + 12;
+        var dim = count > 1 && Math.abs(x + COL_W / 2 - W / 2) < W * 0.22 ? 0.35 : 1;
+        var lines = [];
+        var n = Math.floor(Math.random() * rows);
+        for (var j = 0; j < n; j++) lines.push(pick());
         cols.push({
           x: x,
           dim: dim,
-          buffer: buffer,
-          cur: pickLine(),
+          lines: lines,
+          current: pick(),
           typed: 0,
           cps: 35 + Math.random() * 55,
           wait: Math.random()
@@ -904,79 +980,51 @@
       }
     }
 
-    function measure() {
-      var parent = canvas.parentElement;
-      if (!parent) return false;
-      var rect = parent.getBoundingClientRect();
-      if (rect.width < 8 || rect.height < 8) return false;
-      W = Math.round(rect.width);
-      H = Math.round(rect.height);
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(W * dpr);
-      canvas.height = Math.round(H * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      makeColumns();
-      readColors();
-      if (reduceMotion) {
-        cols.forEach(function (col, ci) {
-          col.buffer = [];
-          for (var i = 0; i < maxBuffer() - 1; i++) {
-            col.buffer.push(lines[(ci * 7 + i) % lines.length]);
-          }
-          col.cur = '';
-        });
-        draw(performance.now());
+    function step(dt) {
+      var rows = Math.max(1, Math.floor((H - 16) / LINE_H));
+      for (var i = 0; i < cols.length; i++) {
+        var col = cols[i];
+        if (col.wait > 0) {
+          col.wait -= dt;
+        } else if (col.typed < col.current.length) {
+          col.typed = Math.min(col.current.length, col.typed + col.cps * dt);
+        } else {
+          col.lines.push(col.current);
+          while (col.lines.length > rows) col.lines.shift();
+          col.current = pick();
+          col.typed = 0;
+          col.wait = col.current.indexOf('$') === 0 ? 0.4 + Math.random() * 0.6 : Math.random() * 0.25;
+        }
       }
-      return true;
     }
 
     function draw(now) {
-      if (W < 8 || H < 8) return;
       ctx.clearRect(0, 0, W, H);
-      ctx.font = '13px "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace';
+      ctx.font = FONT;
       ctx.textBaseline = 'top';
-      var d = maxBuffer();
-      var blink = Math.floor(now / 500) % 2 === 0;
-
-      cols.forEach(function (col) {
-        col.buffer.forEach(function (text, i) {
-          var alpha = (0.35 + 0.65 * ((i + 1) / d)) * lineWeight(text) * col.dim;
-          ctx.fillStyle = 'rgba(' + colors.ink + ',' + alpha.toFixed(3) + ')';
-          ctx.fillText(text, col.x, 8 + i * lineHeight);
-        });
-        var y = 8 + col.buffer.length * lineHeight;
-        if (y > H - lineHeight) return;
-        var typed = col.cur.slice(0, Math.floor(col.typed));
-        ctx.fillStyle = 'rgba(' + colors.ink + ',' + (lineWeight(col.cur) * col.dim).toFixed(3) + ')';
-        ctx.fillText(typed, col.x, y);
-        if (blink) {
-          ctx.fillStyle = 'rgba(' + colors.ink + ',' + (0.9 * col.dim).toFixed(3) + ')';
-          ctx.fillRect(col.x + ctx.measureText(typed).width + 2, y + 1, 7, 14);
+      var caret = reduceMotion || now % 1000 < 520;
+      var rows = Math.max(1, Math.floor((H - 16) / LINE_H));
+      for (var i = 0; i < cols.length; i++) {
+        var col = cols[i];
+        for (var j = 0; j < col.lines.length; j++) {
+          var a = (0.35 + 0.65 * ((j + 1) / rows)) * brightness(col.lines[j]) * col.dim;
+          paint(a);
+          ctx.fillText(col.lines[j], col.x, 8 + j * LINE_H);
         }
-      });
-    }
-
-    function step(dt) {
-      cols.forEach(function (col) {
-        if (col.wait > 0) {
-          col.wait -= dt;
-          return;
+        var y = 8 + col.lines.length * LINE_H;
+        var text = col.current.slice(0, Math.floor(col.typed));
+        paint(brightness(col.current) * col.dim);
+        ctx.fillText(text, col.x, y);
+        if (caret) {
+          paint(0.9 * col.dim);
+          ctx.fillRect(col.x + ctx.measureText(text).width + 2, y + 1, 7, 14);
         }
-        if (col.typed < col.cur.length) {
-          col.typed = Math.min(col.cur.length, col.typed + col.cps * dt);
-          return;
-        }
-        col.buffer.push(col.cur);
-        while (col.buffer.length > maxBuffer()) col.buffer.shift();
-        col.cur = pickLine();
-        col.typed = 0;
-        col.wait = col.cur.charAt(0) === '$' ? 0.4 + Math.random() * 0.6 : Math.random() * 0.25;
-      });
+      }
     }
 
     function frame(now) {
       if (!running) return;
-      var dt = Math.min((now - last) / 1000, 0.064);
+      var dt = Math.min(0.1, (now - last) / 1000);
       last = now;
       step(dt);
       draw(now);
@@ -984,11 +1032,7 @@
     }
 
     function start() {
-      if (reduceMotion) {
-        if (cols.length) draw(performance.now());
-        return;
-      }
-      if (running || !cols.length) return;
+      if (running || reduceMotion || !cols.length) return;
       running = true;
       last = performance.now();
       raf = requestAnimationFrame(frame);
@@ -1000,35 +1044,30 @@
       raf = 0;
     }
 
-    measure();
+    function reset() {
+      stop();
+      layout();
+      if (reduceMotion) draw(0);
+      else start();
+    }
+
+    layout();
+    draw(0);
     start();
 
     var roTimer = 0;
     if (typeof ResizeObserver !== 'undefined' && canvas.parentElement) {
       new ResizeObserver(function () {
         clearTimeout(roTimer);
-        roTimer = setTimeout(function () {
-          stop();
-          measure();
-          start();
-        }, 140);
+        roTimer = setTimeout(reset, 140);
       }).observe(canvas.parentElement);
     } else {
       var resizeTimer = 0;
       window.addEventListener('resize', function () {
         clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(function () {
-          stop();
-          measure();
-          start();
-        }, 160);
+        resizeTimer = setTimeout(reset, 160);
       });
     }
-
-    window.addEventListener('themechange', function () {
-      readColors();
-      if (reduceMotion) draw(performance.now());
-    });
 
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
@@ -1039,7 +1078,433 @@
 
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) stop();
-      else if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) start();
+      else start();
+    });
+  })();
+
+  /* ---------------------------------------------------------------- */
+  /* Store                                                             */
+  /* ---------------------------------------------------------------- */
+
+  function readOrders() {
+    try {
+      var raw = localStorage.getItem('laipiaozi-orders');
+      var list = raw ? JSON.parse(raw) : [];
+      return Object.prototype.toString.call(list) === '[object Array]' ? list : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveOrder(order) {
+    try {
+      var list = readOrders();
+      list.unshift(order);
+      localStorage.setItem('laipiaozi-orders', JSON.stringify(list.slice(0, 50)));
+    } catch (e) {}
+  }
+
+  function orderId() {
+    var d = new Date();
+    function p(n) { return String(n).padStart(2, '0'); }
+    return 'SP' + String(d.getFullYear()).slice(2) + p(d.getMonth() + 1) + p(d.getDate()) +
+      p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds()) +
+      String(Math.floor(Math.random() * 9000) + 1000);
+  }
+
+  var SORT_VALUES = ['recommended', 'latest', 'price-asc', 'price-desc', 'sales'];
+
+  (function initStoreIndex() {
+    if (page !== 'store') return;
+    var grid = document.getElementById('store-grid');
+    if (!grid) return;
+    var cards = $$('.store-card', grid);
+    cards.forEach(function (card, i) { card.dataset.index = String(i); });
+    var perPage = 16;
+    var state = { category: 'all', q: '', sort: 'recommended', page: 1 };
+    var search = document.getElementById('store-search');
+    var empty = document.getElementById('store-empty');
+    var sortWrap = $('[data-store-sort]');
+    var sortBtn = sortWrap && $('.store-sort-btn', sortWrap);
+    var sortMenu = sortWrap && $('.store-sort-menu', sortWrap);
+    var sortValue = sortWrap && $('[data-sort-value]', sortWrap);
+    var chips = $$('[data-store-filter]');
+
+    function filtered() {
+      return cards.filter(function (card) {
+        if (state.category !== 'all' && card.dataset.category !== state.category) return false;
+        if (state.q && card.dataset.search.toLowerCase().indexOf(state.q) === -1) return false;
+        return true;
+      });
+    }
+
+    function sortList(list) {
+      var sorted = list.slice();
+      if (state.sort === 'price-asc') {
+        sorted.sort(function (a, b) { return parseFloat(a.dataset.priceValue) - parseFloat(b.dataset.priceValue); });
+      } else if (state.sort === 'price-desc') {
+        sorted.sort(function (a, b) { return parseFloat(b.dataset.priceValue) - parseFloat(a.dataset.priceValue); });
+      } else if (state.sort === 'sales') {
+        sorted.sort(function (a, b) {
+          var diff = Number(b.dataset.sold || 0) - Number(a.dataset.sold || 0);
+          return diff || Number(a.dataset.index) - Number(b.dataset.index);
+        });
+      } else if (state.sort === 'latest') {
+        sorted.sort(function (a, b) { return Number(b.dataset.index) - Number(a.dataset.index); });
+      } else {
+        sorted.sort(function (a, b) { return Number(a.dataset.index) - Number(b.dataset.index); });
+      }
+      return sorted;
+    }
+
+    function syncUrl() {
+      var url = new URL(window.location.href);
+      if (state.category === 'all') url.searchParams.delete('category');
+      else url.searchParams.set('category', state.category);
+      if (state.q) url.searchParams.set('q', state.q);
+      else url.searchParams.delete('q');
+      if (state.sort === 'recommended') url.searchParams.delete('sort');
+      else url.searchParams.set('sort', state.sort);
+      if (state.page === 1) url.searchParams.delete('page');
+      else url.searchParams.set('page', String(state.page));
+      window.history.replaceState(null, '', url.pathname + (url.search || '') + url.hash);
+    }
+
+    function syncChips() {
+      chips.forEach(function (c) { c.classList.toggle('is-active', c.dataset.storeFilter === state.category); });
+    }
+
+    function render() {
+      var list = sortList(filtered());
+      var pages = Math.max(1, Math.ceil(list.length / perPage));
+      if (state.page > pages) state.page = pages;
+      cards.forEach(function (c) { c.hidden = true; });
+      list.slice((state.page - 1) * perPage, state.page * perPage).forEach(function (c) {
+        c.hidden = false;
+        grid.appendChild(c);
+      });
+      if (empty) empty.hidden = list.length !== 0;
+      $$('[data-page-total]').forEach(function (el) { el.textContent = String(pages); });
+      var nums = $('[data-pager-nums]');
+      if (nums) {
+        var html = '';
+        for (var i = 1; i <= pages; i++) {
+          html += '<button class="pager-btn' + (i === state.page ? ' is-active' : '') + '" type="button" data-page-num="' + i + '">' + i + '</button>';
+        }
+        nums.innerHTML = html;
+        $$('[data-page-num]', nums).forEach(function (btn) {
+          btn.addEventListener('click', function () { go(Number(btn.dataset.pageNum)); });
+        });
+      }
+      $$('[data-page-prev]').forEach(function (b) { b.disabled = state.page <= 1; });
+      $$('[data-page-next]').forEach(function (b) { b.disabled = state.page >= pages; });
+      var first = $('[data-page-first]');
+      var last = $('[data-page-last]');
+      if (first) first.disabled = state.page <= 1;
+      if (last) last.disabled = state.page >= pages;
+      $$('.pager-jump input, .pager-jump-mobile input').forEach(function (input) {
+        if (document.activeElement !== input) input.value = String(state.page);
+      });
+    }
+
+    function go(n) {
+      state.page = n;
+      render();
+      syncUrl();
+      var pager = $('.store-pager');
+      if (pager && pager.getBoundingClientRect().top < 0) {
+        pager.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+      }
+    }
+
+    function applyJump(input) {
+      var n = parseInt(input.value, 10);
+      var pages = Math.max(1, Math.ceil(filtered().length / perPage));
+      if (!n || n < 1) n = 1;
+      if (n > pages) n = pages;
+      go(n);
+    }
+
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function (e) {
+        e.preventDefault();
+        state.category = chip.dataset.storeFilter;
+        state.page = 1;
+        syncChips();
+        render();
+        syncUrl();
+      });
+    });
+
+    if (search) {
+      search.addEventListener('input', function () {
+        state.q = search.value.trim().toLowerCase();
+        state.page = 1;
+        render();
+        syncUrl();
+      });
+      search.addEventListener('search', function () {
+        state.q = search.value.trim().toLowerCase();
+        state.page = 1;
+        render();
+        syncUrl();
+      });
+    }
+
+    if (sortBtn && sortMenu) {
+      sortBtn.addEventListener('click', function () {
+        var open = sortMenu.hidden;
+        sortMenu.hidden = !open;
+        sortBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      $$('[data-sort]', sortMenu).forEach(function (opt) {
+        opt.addEventListener('click', function () {
+          state.sort = opt.dataset.sort;
+          state.page = 1;
+          if (sortValue) sortValue.textContent = opt.textContent.trim();
+          $$('[data-sort]', sortMenu).forEach(function (o) {
+            o.classList.toggle('is-active', o === opt);
+            o.setAttribute('aria-selected', o === opt ? 'true' : 'false');
+          });
+          sortMenu.hidden = true;
+          sortBtn.setAttribute('aria-expanded', 'false');
+          render();
+          syncUrl();
+        });
+      });
+      document.addEventListener('click', function (e) {
+        if (!sortWrap.contains(e.target)) {
+          sortMenu.hidden = true;
+          sortBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !sortMenu.hidden) {
+          sortMenu.hidden = true;
+          sortBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+
+    $$('[data-page-prev]').forEach(function (b) { b.addEventListener('click', function () { go(Math.max(1, state.page - 1)); }); });
+    $$('[data-page-next]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var pages = Math.max(1, Math.ceil(filtered().length / perPage));
+        go(Math.min(pages, state.page + 1));
+      });
+    });
+    var firstBtn = $('[data-page-first]');
+    var lastBtn = $('[data-page-last]');
+    if (firstBtn) firstBtn.addEventListener('click', function () { go(1); });
+    if (lastBtn) {
+      lastBtn.addEventListener('click', function () {
+        go(Math.max(1, Math.ceil(filtered().length / perPage)));
+      });
+    }
+    $$('[data-pager-jump]').forEach(function (form) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        applyJump($('input', form));
+      });
+    });
+    $$('.pager-jump-mobile input').forEach(function (input) {
+      input.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          applyJump(input);
+        }
+      });
+      input.addEventListener('change', function () { applyJump(input); });
+    });
+
+    var params = new URLSearchParams(window.location.search);
+    var cat = params.get('category');
+    if (cat && chips.some(function (c) { return c.dataset.storeFilter === cat; })) state.category = cat;
+    var q = params.get('q');
+    if (q) {
+      state.q = q.trim().toLowerCase();
+      if (search) search.value = q;
+    }
+    var sort = params.get('sort');
+    if (sort && SORT_VALUES.indexOf(sort) !== -1) {
+      state.sort = sort;
+      var opt = $('[data-sort="' + sort + '"]', sortMenu);
+      if (opt) {
+        if (sortValue) sortValue.textContent = opt.textContent.trim();
+        $$('[data-sort]', sortMenu).forEach(function (o) {
+          o.classList.toggle('is-active', o === opt);
+          o.setAttribute('aria-selected', o === opt ? 'true' : 'false');
+        });
+      }
+    }
+    var pg = parseInt(params.get('page'), 10);
+    if (pg > 0) state.page = pg;
+
+    syncChips();
+    render();
+  })();
+
+  (function initCheckout() {
+    if (page !== 'store-detail') return;
+    var modal = document.getElementById('checkout');
+    var form = document.getElementById('checkout-form');
+    if (!modal || !form) return;
+    var success = $('.checkout-success', modal);
+    var titleEl = $('[data-checkout-product]', modal);
+    var priceEl = $('[data-checkout-price]', modal);
+    var contact = document.getElementById('checkout-contact');
+    var note = document.getElementById('checkout-note');
+    var current = null;
+    var couponRow = $('.coupon-row', modal);
+    var couponInput = $('.coupon-input', modal);
+
+    function open(btn) {
+      current = { slug: btn.dataset.product, title: btn.dataset.title, price: btn.dataset.price };
+      if (titleEl) titleEl.textContent = current.title;
+      if (priceEl) priceEl.textContent = current.price;
+      form.hidden = false;
+      success.hidden = true;
+      form.reset();
+      var field = contact.parentElement;
+      field.classList.remove('has-error');
+      if (couponRow) couponRow.hidden = true;
+      if (couponInput) couponInput.value = '';
+      modal.hidden = false;
+      document.body.classList.add('checkout-open');
+      window.setTimeout(function () { contact.focus(); }, 40);
+    }
+
+    function close() {
+      modal.hidden = true;
+      document.body.classList.remove('checkout-open');
+    }
+
+    $$('[data-buy]').forEach(function (b) { b.addEventListener('click', function () { open(b); }); });
+    if (new URLSearchParams(window.location.search).get('buy') === '1') {
+      var direct = $('[data-buy]');
+      if (direct) window.setTimeout(function () { open(direct); }, 150);
+    }
+    $$('[data-checkout-close]', modal).forEach(function (b) { b.addEventListener('click', close); });
+    var copyAddress = $('[data-copy-address]', modal);
+    if (copyAddress) {
+      copyAddress.addEventListener('click', function () {
+        function fallback() {
+          var ta = document.createElement('textarea');
+          ta.value = PAYMENT_ADDRESS;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); toast('收款地址已复制'); }
+          catch (err) { toast('复制失败，请手动选择地址'); }
+          document.body.removeChild(ta);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(PAYMENT_ADDRESS).then(function () { toast('收款地址已复制'); }, fallback);
+        } else {
+          fallback();
+        }
+      });
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !modal.hidden) close();
+    });
+
+    var toggle = $('[data-coupon-toggle]', modal);
+    var apply = $('[data-coupon-apply]', modal);
+    if (toggle && couponRow) {
+      toggle.addEventListener('click', function () { couponRow.hidden = !couponRow.hidden; });
+    }
+    if (apply) {
+      apply.addEventListener('click', function () {
+        if (!couponInput.value.trim()) toast('请输入优惠码');
+        else toast('优惠码无效或已过期');
+      });
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var value = contact.value.trim();
+      var field = contact.parentElement;
+      if (!value || !/^([^@\s]+@[^@\s]+\.[^@\s]+|@?[A-Za-z0-9_]{3,})$/.test(value)) {
+        field.classList.add('has-error');
+        var err = $('[data-error-for="contact"]', field);
+        if (err) err.textContent = '请填写有效的电子邮件或 Telegram 用户名';
+        return;
+      }
+      field.classList.remove('has-error');
+      var order = {
+        id: orderId(),
+        product: current.slug,
+        title: current.title,
+        price: current.price,
+        contact: value,
+        note: note.value.trim(),
+        date: new Date().toISOString(),
+        status: '待付款',
+      };
+      saveOrder(order);
+      $('[data-order-id]', success).textContent = order.id;
+      $('[data-order-contact]', success).textContent = value;
+      form.hidden = true;
+      success.hidden = false;
+      toast('订单已创建：' + order.id);
+    });
+  })();
+
+  (function initLookup() {
+    if (page !== 'store-lookup') return;
+    var form = document.getElementById('lookup-form');
+    if (!form) return;
+    var orderInput = document.getElementById('lookup-order');
+    var contactInput = document.getElementById('lookup-contact');
+    var result = document.getElementById('lookup-result');
+    var params = new URLSearchParams(window.location.search);
+    if (params.get('order')) orderInput.value = params.get('order');
+
+    function error(input, msg) {
+      var field = input.parentElement;
+      field.classList.add('has-error');
+      var el = $('[data-error-for="' + (input.name) + '"]', field);
+      if (el) el.textContent = msg;
+    }
+
+    function clearError(input) {
+      input.parentElement.classList.remove('has-error');
+    }
+
+    [orderInput, contactInput].forEach(function (input) {
+      input.addEventListener('input', function () { clearError(input); });
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var id = orderInput.value.trim().toUpperCase();
+      var contact = contactInput.value.trim();
+      var ok = true;
+      if (!id) { error(orderInput, '请输入订单号'); ok = false; }
+      if (!contact) { error(contactInput, '请输入电子邮件或 Telegram'); ok = false; }
+      if (!ok) return;
+      var found = readOrders().filter(function (o) {
+        return String(o.id).toUpperCase() === id && String(o.contact).toLowerCase() === contact.toLowerCase();
+      })[0];
+      if (!found) {
+        toast('未找到订单，请检查订单号和联系方式');
+        return;
+      }
+      var when = new Date(found.date);
+      result.hidden = false;
+      result.innerHTML = '<h2>订单详情</h2>' +
+        '<dl>' +
+        '<dt>订单号</dt><dd>' + escapeHtml(found.id) + '</dd>' +
+        '<dt>产品</dt><dd>' + escapeHtml(found.title) + '</dd>' +
+        '<dt>金额</dt><dd>' + escapeHtml(found.price) + ' USDT</dd>' +
+        '<dt>收款地址</dt><dd class="lookup-addr">' + escapeHtml(PAYMENT_ADDRESS) + '</dd>' +
+        '<dt>状态</dt><dd><span class="lookup-status">' + escapeHtml(found.status || '待付款') + '</span></dd>' +
+        '<dt>下单时间</dt><dd>' + escapeHtml(isNaN(when.getTime()) ? found.date : when.toLocaleString('zh-CN')) + '</dd>' +
+        '</dl>';
+      toast('已找到订单');
     });
   })();
 
@@ -1057,6 +1522,104 @@
     sync();
     toTop.addEventListener('click', function () {
       window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+  })();
+
+  (function initCtaField() {
+    var canvas = document.querySelector('.cta-plus');
+    if (!canvas || !canvas.getContext) return;
+    var panel = canvas.closest('.cta-panel');
+    if (!panel) return;
+    var ctx = canvas.getContext('2d');
+    var CHARS = '  ..::-=+*#%@';
+    var CELL_W = 11;
+    var CELL_H = 18;
+    var FRAME_MS = 70;
+    var cols = 0;
+    var rows = 0;
+    var noise = new Float32Array(0);
+    var dpr = 1;
+    var raf = 0;
+    var last = 0;
+    var started = 0;
+    var pointer = { x: 0, y: 0, active: false };
+
+    function resize() {
+      var rect = panel.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      cols = Math.ceil(rect.width / CELL_W);
+      rows = Math.ceil(rect.height / CELL_H);
+      noise = new Float32Array(cols * rows);
+      for (var i = 0; i < noise.length; i++) noise[i] = Math.random() * 0.12;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function draw(timeMs) {
+      var w = canvas.width / dpr;
+      var h = canvas.height / dpr;
+      ctx.clearRect(0, 0, w, h);
+      ctx.font = "12px 'IBM Plex Mono', ui-monospace, monospace";
+      ctx.textBaseline = 'top';
+      var time = (timeMs - started) / 1000;
+      var px = pointer.x / CELL_W;
+      var py = pointer.y / CELL_H;
+      for (var r = 0; r < rows; r++) {
+        for (var c = 0; c < cols; c++) {
+          var v = Math.sin(c * 0.09 + time * 0.7) +
+            Math.sin(r * 0.21 - time * 0.5) +
+            Math.sin((c + r * 1.6) * 0.06 + time * 0.35) +
+            Math.sin(Math.hypot(c - cols * 0.7, (r - rows * 0.5) * 1.8) * 0.16 - time * 1.1);
+          v = (v + 4) / 8;
+          v = Math.max(0, (v - 0.32) / 0.5) + noise[r * cols + c];
+          if (pointer.active) {
+            var d = Math.hypot(c - px, (r - py) * 1.6);
+            if (d < 9) v += (1 - d / 9) * 0.6;
+          }
+          var idx = Math.min(12, Math.floor(v * 12));
+          if (idx < 2) continue;
+          ctx.fillStyle = idx >= 11 ? 'rgba(200, 240, 49, 0.85)' : 'rgba(255, 255, 255, ' + (0.08 + (idx / 12) * 0.42).toFixed(3) + ')';
+          ctx.fillText(CHARS.charAt(idx), c * CELL_W, r * CELL_H);
+        }
+      }
+    }
+
+    function frame(t) {
+      raf = window.requestAnimationFrame(frame);
+      if (t - last < FRAME_MS) return;
+      last = t;
+      draw(t);
+    }
+
+    panel.addEventListener('pointermove', function (e) {
+      var rect = canvas.getBoundingClientRect();
+      pointer.x = e.clientX - rect.left;
+      pointer.y = e.clientY - rect.top;
+      pointer.active = true;
+    });
+    panel.addEventListener('pointerleave', function () { pointer.active = false; });
+
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(function () { resize(); if (reduceMotion) draw(started); }).observe(panel);
+    } else {
+      window.addEventListener('resize', function () { resize(); if (reduceMotion) draw(started); });
+    }
+    resize();
+    started = window.performance ? performance.now() : Date.now();
+    if (reduceMotion) {
+      draw(started);
+      return;
+    }
+    raf = window.requestAnimationFrame(frame);
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) {
+        window.cancelAnimationFrame(raf);
+      } else {
+        last = 0;
+        raf = window.requestAnimationFrame(frame);
+      }
     });
   })();
 
