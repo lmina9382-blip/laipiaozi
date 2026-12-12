@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta id="meta-theme-color" name="theme-color" content="#18181b">
+  <title>矮子技术 — 全栈开发者</title>
+  <meta name="description" content="我从 Rust 后端到 Vue 前端完整交付交易平台、多商家商城和管理后台，并稳定上线运行。">
+  <meta property="og:title" content="矮子技术 — 全栈开发者">
+  <meta property="og:description" content="我从 Rust 后端到 Vue 前端完整交付交易平台、多商家商城和管理后台，并稳定上线运行。">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.bunny.net">
+  <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700|ibm-plex-mono:400,500" rel="stylesheet">
+  <script>(function(){try{document.documentElement.classList.add('js');var t=localStorage.getItem('laipiaozi-theme');var d=t?t!=='light':true;document.documentElement.classList.toggle('dark',d);}catch(e){document.documentElement.classList.add('dark')}})();</script>
+  <link rel="stylesheet" href="assets/style.css">
+  
+</head>
+<body data-root="" data-page="home">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+  <div class="container header-inner">
+    <div class="header-brand">
+      <a class="brand" href="index.html" aria-label="矮子技术 — 首页">
+        <img class="brand-logo logo-light" src="assets/logo-light.svg" alt="矮子技术" width="153" height="37">
+        <img class="brand-logo logo-dark" src="assets/logo-dark.svg" alt="矮子技术" width="153" height="37">
+      </a>
+    </div>
+    <nav class="main-nav" aria-label="主导航"><a class="nav-link is-active" href="index.html" aria-current="page">首页</a><a class="nav-link" href="projects/index.html">项目</a><a class="nav-link" href="docs/index.html">文档</a><a class="nav-link" href="blog/index.html">博客</a><a class="nav-link" href="contact/index.html">联系我们</a></nav>
+    <div class="header-actions">
+      <button class="search-trigger" type="button" data-search-open aria-label="搜索">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-trigger-label">搜索...</span><span class="search-keys"><kbd>Ctrl</kbd><kbd>K</kbd></span>
+      </button>
+      <div class="lang-wrap" data-dropdown>
+        <button class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg><span>中文</span>
+        </button>
+        <div class="dropdown-menu" role="menu">
+          <button class="dropdown-item is-active" type="button" role="menuitem"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>中文</span></button>
+          <button class="dropdown-item" type="button" role="menuitem" data-lang-en><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg><span>English</span></button>
+        </div>
+      </div>
+      <button class="icon-btn theme-toggle" type="button" aria-label="切换主题" title="切换主题">
+        <span class="theme-icon theme-sun"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+        <span class="theme-icon theme-moon"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+      </button>
+      <div class="header-socials"><a class="icon-btn social-link" href="https://t.me/aizidage" aria-label="Telegram" title="Telegram" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a><a class="icon-btn social-link" href="https://signal.me/#eu/1J5rINTBAspTrnMLEN5OlQpgpT1LJd9_WgspTqiop1gj4uwxoyVIF42s6aSZhCjb" aria-label="Signal" title="Signal" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0q-.934 0-1.83.139l.17 1.111a11 11 0 0 1 3.32 0l.172-1.111A12 12 0 0 0 12 0M9.152.34A12 12 0 0 0 5.77 1.742l.584.961a10.8 10.8 0 0 1 3.066-1.27zm5.696 0-.268 1.094a10.8 10.8 0 0 1 3.066 1.27l.584-.962A12 12 0 0 0 14.848.34M12 2.25a9.75 9.75 0 0 0-8.539 14.459c.074.134.1.292.064.441l-1.013 4.338 4.338-1.013a.62.62 0 0 1 .441.064A9.7 9.7 0 0 0 12 21.75c5.385 0 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25m-7.092.068a12 12 0 0 0-2.59 2.59l.909.664a11 11 0 0 1 2.345-2.345zm14.184 0-.664.909a11 11 0 0 1 2.345 2.345l.909-.664a12 12 0 0 0-2.59-2.59M1.742 5.77A12 12 0 0 0 .34 9.152l1.094.268a10.8 10.8 0 0 1 1.269-3.066zm20.516 0-.961.584a10.8 10.8 0 0 1 1.27 3.066l1.093-.268a12 12 0 0 0-1.402-3.383M.138 10.168A12 12 0 0 0 0 12q0 .934.139 1.83l1.111-.17A11 11 0 0 1 1.125 12q0-.848.125-1.66zm23.723.002-1.111.17q.125.812.125 1.66c0 .848-.042 1.12-.125 1.66l1.111.172a12.1 12.1 0 0 0 0-3.662M1.434 14.58l-1.094.268a12 12 0 0 0 .96 2.591l-.265 1.14 1.096.255.36-1.539-.188-.365a10.8 10.8 0 0 1-.87-2.35m21.133 0a10.8 10.8 0 0 1-1.27 3.067l.962.584a12 12 0 0 0 1.402-3.383zm-1.793 3.848a11 11 0 0 1-2.345 2.345l.664.909a12 12 0 0 0 2.59-2.59zm-19.959 1.1L.357 21.48a1.8 1.8 0 0 0 2.162 2.161l1.954-.455-.256-1.095-1.953.455a.675.675 0 0 1-.81-.81l.454-1.954zm16.832 1.769a10.8 10.8 0 0 1-3.066 1.27l.268 1.093a12 12 0 0 0 3.382-1.402zm-10.94.213-1.54.36.256 1.095 1.139-.266c.814.415 1.683.74 2.591.961l.268-1.094a10.8 10.8 0 0 1-2.35-.869zm3.634 1.24-.172 1.111a12.1 12.1 0 0 0 3.662 0l-.17-1.111q-.812.125-1.66.125a11 11 0 0 1-1.66-.125"/></svg></a><a class="icon-btn social-link" href="mailto:laipiaozi@gmail.com" aria-label="Email" title="Email"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/></svg></a></div>
+      <button class="icon-btn menu-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+        <span class="menu-icon menu-open"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span>
+        <span class="menu-icon menu-close"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav class="mobile-nav" aria-label="移动导航"><a class="mobile-nav-link is-active" href="index.html" aria-current="page">首页<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><a class="mobile-nav-link" href="projects/index.html">项目<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><a class="mobile-nav-link" href="docs/index.html">文档<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><a class="mobile-nav-link" href="blog/index.html">博客<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><a class="mobile-nav-link" href="contact/index.html">联系我们<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></nav>
+    <div class="mobile-menu-foot">
+      <div class="mobile-socials"><a class="icon-btn social-link" href="https://t.me/aizidage" aria-label="Telegram" title="Telegram" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a><a class="icon-btn social-link" href="https://signal.me/#eu/1J5rINTBAspTrnMLEN5OlQpgpT1LJd9_WgspTqiop1gj4uwxoyVIF42s6aSZhCjb" aria-label="Signal" title="Signal" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0q-.934 0-1.83.139l.17 1.111a11 11 0 0 1 3.32 0l.172-1.111A12 12 0 0 0 12 0M9.152.34A12 12 0 0 0 5.77 1.742l.584.961a10.8 10.8 0 0 1 3.066-1.27zm5.696 0-.268 1.094a10.8 10.8 0 0 1 3.066 1.27l.584-.962A12 12 0 0 0 14.848.34M12 2.25a9.75 9.75 0 0 0-8.539 14.459c.074.134.1.292.064.441l-1.013 4.338 4.338-1.013a.62.62 0 0 1 .441.064A9.7 9.7 0 0 0 12 21.75c5.385 0 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25m-7.092.068a12 12 0 0 0-2.59 2.59l.909.664a11 11 0 0 1 2.345-2.345zm14.184 0-.664.909a11 11 0 0 1 2.345 2.345l.909-.664a12 12 0 0 0-2.59-2.59M1.742 5.77A12 12 0 0 0 .34 9.152l1.094.268a10.8 10.8 0 0 1 1.269-3.066zm20.516 0-.961.584a10.8 10.8 0 0 1 1.27 3.066l1.093-.268a12 12 0 0 0-1.402-3.383M.138 10.168A12 12 0 0 0 0 12q0 .934.139 1.83l1.111-.17A11 11 0 0 1 1.125 12q0-.848.125-1.66zm23.723.002-1.111.17q.125.812.125 1.66c0 .848-.042 1.12-.125 1.66l1.111.172a12.1 12.1 0 0 0 0-3.662M1.434 14.58l-1.094.268a12 12 0 0 0 .96 2.591l-.265 1.14 1.096.255.36-1.539-.188-.365a10.8 10.8 0 0 1-.87-2.35m21.133 0a10.8 10.8 0 0 1-1.27 3.067l.962.584a12 12 0 0 0 1.402-3.383zm-1.793 3.848a11 11 0 0 1-2.345 2.345l.664.909a12 12 0 0 0 2.59-2.59zm-19.959 1.1L.357 21.48a1.8 1.8 0 0 0 2.162 2.161l1.954-.455-.256-1.095-1.953.455a.675.675 0 0 1-.81-.81l.454-1.954zm16.832 1.769a10.8 10.8 0 0 1-3.066 1.27l.268 1.093a12 12 0 0 0 3.382-1.402zm-10.94.213-1.54.36.256 1.095 1.139-.266c.814.415 1.683.74 2.591.961l.268-1.094a10.8 10.8 0 0 1-2.35-.869zm3.634 1.24-.172 1.111a12.1 12.1 0 0 0 3.662 0l-.17-1.111q-.812.125-1.66.125a11 11 0 0 1-1.66-.125"/></svg></a><a class="icon-btn social-link" href="mailto:laipiaozi@gmail.com" aria-label="Email" title="Email"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/></svg></a></div>
+      <span class="mobile-lang"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> 中文</span>
+    </div>
+  </div>
+  <div class="menu-backdrop" data-menu-close hidden></div>
+</header>
+  <main id="main">
+  <section class="hero">
+    <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <div class="hero-badges">
+        <span class="hero-avatar-wrap"><img class="hero-avatar" src="assets/avatar.jpg" alt="矮子技术的头像" width="36" height="36"></span>
+        <span class="status-pill status-available"><span class="ping"><i></i></span>可工作</span>
+        <span class="status-pill status-location"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>远程 · UTC+8</span></span>
+      </div>
+      <h1 class="hero-title"><span>矮子技术</span><span class="text-shimmer">全栈开发者</span></h1>
+      <p class="hero-bio">我从 Rust 后端到 Vue 前端完整交付交易平台、多商家商城和管理后台，并稳定上线运行。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="projects/index.html">查看项目<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a class="btn btn-secondary" href="contact/index.html">联系我</a>
+      </div>
+      <div class="hero-stack"><div class="marquee hero-stack-marquee" aria-hidden="true"><div class="marquee-track"><span class="pill">Rust</span><span class="pill">Axum</span><span class="pill">PHP</span><span class="pill">Laravel</span><span class="pill">ThinkPHP</span><span class="pill">Java</span><span class="pill">Spring Boot</span><span class="pill">Go</span><span class="pill">Python</span><span class="pill">Node.js</span><span class="pill">Vue 3</span><span class="pill">React</span><span class="pill">TypeScript</span><span class="pill">uni-app</span><span class="pill">Tailwind CSS</span><span class="pill">MySQL</span><span class="pill">PostgreSQL</span><span class="pill">Redis</span><span class="pill">MongoDB</span><span class="pill">Elasticsearch</span><span class="pill">RabbitMQ</span><span class="pill">WebSocket</span><span class="pill">Nginx</span><span class="pill">Docker</span><span class="pill">Kubernetes</span><span class="pill">Linux</span><span class="pill">Git</span><span class="pill">CI/CD</span><span class="pill">Rust</span><span class="pill">Axum</span><span class="pill">PHP</span><span class="pill">Laravel</span><span class="pill">ThinkPHP</span><span class="pill">Java</span><span class="pill">Spring Boot</span><span class="pill">Go</span><span class="pill">Python</span><span class="pill">Node.js</span><span class="pill">Vue 3</span><span class="pill">React</span><span class="pill">TypeScript</span><span class="pill">uni-app</span><span class="pill">Tailwind CSS</span><span class="pill">MySQL</span><span class="pill">PostgreSQL</span><span class="pill">Redis</span><span class="pill">MongoDB</span><span class="pill">Elasticsearch</span><span class="pill">RabbitMQ</span><span class="pill">WebSocket</span><span class="pill">Nginx</span><span class="pill">Docker</span><span class="pill">Kubernetes</span><span class="pill">Linux</span><span class="pill">Git</span><span class="pill">CI/CD</span><span class="pill">Rust</span><span class="pill">Axum</span><span class="pill">PHP</span><span class="pill">Laravel</span><span class="pill">ThinkPHP</span><span class="pill">Java</span><span class="pill">Spring Boot</span><span class="pill">Go</span><span class="pill">Python</span><span class="pill">Node.js</span><span class="pill">Vue 3</span><span class="pill">React</span><span class="pill">TypeScript</span><span class="pill">uni-app</span><span class="pill">Tailwind CSS</span><span class="pill">MySQL</span><span class="pill">PostgreSQL</span><span class="pill">Redis</span><span class="pill">MongoDB</span><span class="pill">Elasticsearch</span><span class="pill">RabbitMQ</span><span class="pill">WebSocket</span><span class="pill">Nginx</span><span class="pill">Docker</span><span class="pill">Kubernetes</span><span class="pill">Linux</span><span class="pill">Git</span><span class="pill">CI/CD</span><span class="pill">Rust</span><span class="pill">Axum</span><span class="pill">PHP</span><span class="pill">Laravel</span><span class="pill">ThinkPHP</span><span class="pill">Java</span><span class="pill">Spring Boot</span><span class="pill">Go</span><span class="pill">Python</span><span class="pill">Node.js</span><span class="pill">Vue 3</span><span class="pill">React</span><span class="pill">TypeScript</span><span class="pill">uni-app</span><span class="pill">Tailwind CSS</span><span class="pill">MySQL</span><span class="pill">PostgreSQL</span><span class="pill">Redis</span><span class="pill">MongoDB</span><span class="pill">Elasticsearch</span><span class="pill">RabbitMQ</span><span class="pill">WebSocket</span><span class="pill">Nginx</span><span class="pill">Docker</span><span class="pill">Kubernetes</span><span class="pill">Linux</span><span class="pill">Git</span><span class="pill">CI/CD</span><span class="pill">Rust</span><span class="pill">Axum</span><span class="pill">PHP</span><span class="pill">Laravel</span><span class="pill">ThinkPHP</span><span class="pill">Java</span><span class="pill">Spring Boot</span><span class="pill">Go</span><span class="pill">Python</span><span class="pill">Node.js</span><span class="pill">Vue 3</span><span class="pill">React</span><span class="pill">TypeScript</span><span class="pill">uni-app</span><span class="pill">Tailwind CSS</span><span class="pill">MySQL</span><span class="pill">PostgreSQL</span><span class="pill">Redis</span><span class="pill">MongoDB</span><span class="pill">Elasticsearch</span><span class="pill">RabbitMQ</span><span class="pill">WebSocket</span><span class="pill">Nginx</span><span class="pill">Docker</span><span class="pill">Kubernetes</span><span class="pill">Linux</span><span class="pill">Git</span><span class="pill">CI/CD</span><span class="pill">Rust</span><span class="pill">Axum</span><span class="pill">PHP</span><span class="pill">Laravel</span><span class="pill">ThinkPHP</span><span class="pill">Java</span><span class="pill">Spring Boot</span><span class="pill">Go</span><span class="pill">Python</span><span class="pill">Node.js</span><span class="pill">Vue 3</span><span class="pill">React</span><span class="pill">TypeScript</span><span class="pill">uni-app</span><span class="pill">Tailwind CSS</span><span class="pill">MySQL</span><span class="pill">PostgreSQL</span><span class="pill">Redis</span><span class="pill">MongoDB</span><span class="pill">Elasticsearch</span><span class="pill">RabbitMQ</span><span class="pill">WebSocket</span><span class="pill">Nginx</span><span class="pill">Docker</span><span class="pill">Kubernetes</span><span class="pill">Linux</span><span class="pill">Git</span><span class="pill">CI/CD</span></div></div></div>
+    </div>
+  </section>
+
+  <section class="clients">
+    <div class="container">
+      <p class="clients-label" data-reveal>深受团队信赖</p>
+      <ul class="clients-logos" data-reveal><li><span>Northwind</span></li><li><span>Contoso</span></li><li><span>Fabrikam</span></li><li><span>Tailspin</span></li><li><span>Litware</span></li><li><span>Proseware</span></li></ul>
+    </div>
+  </section>
+
+  <section class="stats-section">
+    <div class="container"><div class="stats-panel"><div class="stat" data-reveal>
+      <div class="stat-value">20<span>+</span></div>
+      <div class="stat-label">年生产系统开发经验</div>
+    </div><div class="stat" data-reveal>
+      <div class="stat-value">30<span>+</span></div>
+      <div class="stat-label">个上线项目</div>
+    </div><div class="stat" data-reveal>
+      <div class="stat-value">99.9<span>%</span></div>
+      <div class="stat-label">托管平台可用性</div>
+    </div><div class="stat" data-reveal>
+      <div class="stat-value">24<span>h</span></div>
+      <div class="stat-label">内响应</div>
+    </div></div></div>
+  </section>
+
+  <section class="section" id="featured">
+    <div class="container">
+      <div class="section-head section-head-split" data-reveal>
+    <div class="section-head-main">
+      <p class="eyebrow">精选作品</p>
+      <h2>特色项目</h2>
+    </div>
+    <div class="section-head-side">
+      <p class="section-desc">我设计、制造并交付生产的部分产品。</p>
+      <a class="btn btn-secondary section-action" href="projects/index.html">查看所有项目<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+  </div>
+      <div class="featured-grid"><article class="project-card is-large" data-reveal data-category="电商" data-tags="Rust|Vue 3|MySQL">
+    <a class="project-media" href="projects/multi-vendor-mall/index.html" tabindex="-1" aria-hidden="true">
+      <span class="media-grid"></span>
+      <span class="media-glow"></span>
+      <span class="media-icon"><svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span>
+    </a>
+    <div class="project-body">
+      <div class="project-head">
+        <h3><a href="projects/multi-vendor-mall/index.html">多商家商城</a></h3>
+        <span class="project-year">2026</span>
+      </div>
+      <p class="project-summary">B2B2C 多商家商城，含卖家中心、钱包、贷款、限时活动和 Amazon 商品导入。</p>
+      <div class="project-foot">
+        <ul class="project-tags">
+          <li class="tag-category">电商</li>
+          <li>Rust</li><li>Vue 3</li><li>MySQL</li>
+        </ul>
+        <span class="project-arrow"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+      </div>
+    </div>
+  </article><article class="project-card" data-reveal data-category="金融科技" data-tags="Rust|Vue 3|WebSocket|Redis">
+    <a class="project-media" href="projects/crypto-exchange/index.html" tabindex="-1" aria-hidden="true">
+      <span class="media-grid"></span>
+      <span class="media-glow"></span>
+      <span class="media-icon"><svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v3M8 15v3M5.5 7h5v8h-5zM16 2v3M16 18v3M13.5 5h5v13h-5z"/></svg></span>
+    </a>
+    <div class="project-body">
+      <div class="project-head">
+        <h3><a href="projects/crypto-exchange/index.html">加密货币交易所</a></h3>
+        <span class="project-year">2026</span>
+      </div>
+      <p class="project-summary">现货、合约、C2C 与 NFT 交易，实时行情与完整风控后台。</p>
+      <div class="project-foot">
+        <ul class="project-tags">
+          <li class="tag-category">金融科技</li>
+          <li>Rust</li><li>Vue 3</li><li>WebSocket</li>
+        </ul>
+        <span class="project-arrow"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+      </div>
+    </div>
+  </article><article class="project-card" data-reveal data-category="平台" data-tags="Rust|Vue 3|MySQL">
+    <a class="project-media" href="projects/order-task-platform/index.html" tabindex="-1" aria-hidden="true">
+      <span class="media-grid"></span>
+      <span class="media-glow"></span>
+      <span class="media-icon"><svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+    </a>
+    <div class="project-body">
+      <div class="project-head">
+        <h3><a href="projects/order-task-platform/index.html">刷单</a></h3>
+        <span class="project-year">2026</span>
+      </div>
+      <p class="project-summary">任务派单平台，含派单规则、会员等级、签到奖励和手机端。</p>
+      <div class="project-foot">
+        <ul class="project-tags">
+          <li class="tag-category">平台</li>
+          <li>Rust</li><li>Vue 3</li><li>MySQL</li>
+        </ul>
+        <span class="project-arrow"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+      </div>
+    </div>
+  </article></div>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="container service-split">
+      <div class="split-head" data-reveal>
+        <p class="eyebrow">服务</p>
+        <h2>我能为你做什么</h2>
+      </div>
+      <div class="service-list"><div class="service-row" data-reveal>
+      <span class="service-num">01</span>
+      <span class="service-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v3M8 15v3M5.5 7h5v8h-5zM16 2v3M16 18v3M13.5 5h5v13h-5z"/></svg></span>
+      <div class="service-copy"><h3>交易所定制</h3><p>现货、合约、C2C 交易，含撮合引擎、钱包与风控。</p></div>
+    </div><div class="service-row" data-reveal>
+      <span class="service-num">02</span>
+      <span class="service-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span>
+      <div class="service-copy"><h3>商城开发</h3><p>多商家商城，含支付、物流与商家后台。</p></div>
+    </div><div class="service-row" data-reveal>
+      <span class="service-num">03</span>
+      <span class="service-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg></span>
+      <div class="service-copy"><h3>后台管理系统</h3><p>权限、报表与运营工具一体的管理后台。</p></div>
+    </div><div class="service-row" data-reveal>
+      <span class="service-num">04</span>
+      <span class="service-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6 6h.01M6 18h.01"/><circle cx="17" cy="6" r="1"/><circle cx="17" cy="18" r="1"/></svg></span>
+      <div class="service-copy"><h3>运维部署</h3><p>服务器搭建、自动化部署、监控与维护。</p></div>
+    </div></div>
+    </div>
+  </section>
+
+  <section class="section section-muted" id="about">
+    <div class="container">
+      <div class="section-head section-head-center" data-reveal>
+    <p class="eyebrow">关于</p>
+    <h2>关于我</h2>
+    
+  </div>
+      <div class="about-grid">
+        <div class="about-main" data-reveal>
+          <div class="about-profile">
+            <img src="assets/avatar.jpg" alt="矮子技术" width="52" height="52">
+            <div>
+              <h3>矮子技术</h3>
+              <p>全栈开发者</p>
+              <p class="profile-loc"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>远程 · UTC+8</p>
+            </div>
+          </div>
+          <p>过去几年我一直在做对稳定性要求很高的生产系统：结算真实资金的交易所、上千商家入驻的商城，以及支撑它们运营的管理后台。</p><p>我关注从数据库设计到最后一个像素的完整链路。后端主要用 Rust，前端用 Vue，部署和监控也由我自己负责。</p>
+          <div class="about-socials"><a class="about-social" href="https://t.me/aizidage" aria-label="Telegram" title="Telegram" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a><a class="about-social" href="https://signal.me/#eu/1J5rINTBAspTrnMLEN5OlQpgpT1LJd9_WgspTqiop1gj4uwxoyVIF42s6aSZhCjb" aria-label="Signal" title="Signal" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0q-.934 0-1.83.139l.17 1.111a11 11 0 0 1 3.32 0l.172-1.111A12 12 0 0 0 12 0M9.152.34A12 12 0 0 0 5.77 1.742l.584.961a10.8 10.8 0 0 1 3.066-1.27zm5.696 0-.268 1.094a10.8 10.8 0 0 1 3.066 1.27l.584-.962A12 12 0 0 0 14.848.34M12 2.25a9.75 9.75 0 0 0-8.539 14.459c.074.134.1.292.064.441l-1.013 4.338 4.338-1.013a.62.62 0 0 1 .441.064A9.7 9.7 0 0 0 12 21.75c5.385 0 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25m-7.092.068a12 12 0 0 0-2.59 2.59l.909.664a11 11 0 0 1 2.345-2.345zm14.184 0-.664.909a11 11 0 0 1 2.345 2.345l.909-.664a12 12 0 0 0-2.59-2.59M1.742 5.77A12 12 0 0 0 .34 9.152l1.094.268a10.8 10.8 0 0 1 1.269-3.066zm20.516 0-.961.584a10.8 10.8 0 0 1 1.27 3.066l1.093-.268a12 12 0 0 0-1.402-3.383M.138 10.168A12 12 0 0 0 0 12q0 .934.139 1.83l1.111-.17A11 11 0 0 1 1.125 12q0-.848.125-1.66zm23.723.002-1.111.17q.125.812.125 1.66c0 .848-.042 1.12-.125 1.66l1.111.172a12.1 12.1 0 0 0 0-3.662M1.434 14.58l-1.094.268a12 12 0 0 0 .96 2.591l-.265 1.14 1.096.255.36-1.539-.188-.365a10.8 10.8 0 0 1-.87-2.35m21.133 0a10.8 10.8 0 0 1-1.27 3.067l.962.584a12 12 0 0 0 1.402-3.383zm-1.793 3.848a11 11 0 0 1-2.345 2.345l.664.909a12 12 0 0 0 2.59-2.59zm-19.959 1.1L.357 21.48a1.8 1.8 0 0 0 2.162 2.161l1.954-.455-.256-1.095-1.953.455a.675.675 0 0 1-.81-.81l.454-1.954zm16.832 1.769a10.8 10.8 0 0 1-3.066 1.27l.268 1.093a12 12 0 0 0 3.382-1.402zm-10.94.213-1.54.36.256 1.095 1.139-.266c.814.415 1.683.74 2.591.961l.268-1.094a10.8 10.8 0 0 1-2.35-.869zm3.634 1.24-.172 1.111a12.1 12.1 0 0 0 3.662 0l-.17-1.111q-.812.125-1.66.125a11 11 0 0 1-1.66-.125"/></svg></a><a class="about-social" href="mailto:laipiaozi@gmail.com" aria-label="Email" title="Email"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/></svg></a></div>
+        </div>
+        <div class="about-side" data-reveal>
+          <p class="mini-title">经验</p>
+          <ol class="timeline"><li class="timeline-item">
+      <p class="timeline-period">2024 — Now</p>
+      <h4>独立开发者 <span class="timeline-org">自由职业</span></h4>
+      <p class="timeline-desc">为客户端到端设计并交付交易平台和多商家商城。</p>
+    </li><li class="timeline-item">
+      <p class="timeline-period">2021 — 2024</p>
+      <h4>后端负责人 <span class="timeline-org">金融科技创业公司</span></h4>
+      <p class="timeline-desc">负责撮合引擎和风控服务，把核心技术栈迁移到 Rust。</p>
+    </li><li class="timeline-item">
+      <p class="timeline-period">2018 — 2021</p>
+      <h4>全栈开发 <span class="timeline-org">电商服务公司</span></h4>
+      <p class="timeline-desc">为零售品牌开发商城前台、管理后台和支付对接。</p>
+    </li></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="process">
+    <div class="container">
+      <div class="section-head section-head-center" data-reveal>
+    <p class="eyebrow">流程</p>
+    <h2>我们如何合作</h2>
+    
+  </div>
+      <div class="step-grid"><div class="step" data-reveal>
+      <div class="step-top"><span class="step-num">01</span><span class="step-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></svg></span></div>
+      <h3>需求沟通</h3>
+      <p>了解目标、范围与限制条件。</p>
+    </div><div class="step" data-reveal>
+      <div class="step-top"><span class="step-num">02</span><span class="step-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M16 13H8M16 17H8M10 9H8"/></svg></span></div>
+      <h3>方案报价</h3>
+      <p>给出书面方案、排期与报价。</p>
+    </div><div class="step" data-reveal>
+      <div class="step-top"><span class="step-num">03</span><span class="step-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4M6 8l-4 4 4 4M14.5 4l-5 16"/></svg></span></div>
+      <h3>开发迭代</h3>
+      <p>每周演示，随时看到真实进度。</p>
+    </div><div class="step" data-reveal>
+      <div class="step-top"><span class="step-num">04</span><span class="step-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></span></div>
+      <h3>交付上线</h3>
+      <p>部署、数据迁移与交接文档。</p>
+    </div><div class="step" data-reveal>
+      <div class="step-top"><span class="step-num">05</span><span class="step-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="m4.93 4.93 4.24 4.24M14.83 9.17l4.24-4.24M14.83 14.83l4.24 4.24M9.17 14.83l-4.24 4.24"/></svg></span></div>
+      <h3>售后维护</h3>
+      <p>上线后的问题修复与监控。</p>
+    </div></div>
+    </div>
+  </section>
+
+  <section class="section skills-section" id="skills">
+    <div class="container">
+      <div class="section-head section-head-center" data-reveal>
+    <p class="eyebrow">技术栈</p>
+    <h2>技能</h2>
+    <p class="section-desc">我在后端、前端和基础设施方面使用的技术。</p>
+  </div>
+    </div>
+    <div class="skills-marquees">
+      <div class="marquee skills-marquee " aria-hidden="true"><div class="marquee-track"><span class="skill-word">Rust</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">Axum</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">PHP</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">Laravel</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">ThinkPHP</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">Java</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">Spring Boot</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">Go</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">Python</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">Node.js</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">Vue 3</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">React</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">TypeScript</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">uni-app</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">Tailwind CSS</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">Rust</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">Axum</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">PHP</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">Laravel</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">ThinkPHP</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">Java</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">Spring Boot</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">Go</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">Python</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">Node.js</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">Vue 3</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">React</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">TypeScript</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">uni-app</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">Tailwind CSS</span><span class="skill-sep" aria-hidden="true">✦</span></div></div>
+      <div class="marquee skills-marquee is-reverse" aria-hidden="true"><div class="marquee-track"><span class="skill-word">MySQL</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">PostgreSQL</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">Redis</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">MongoDB</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">Elasticsearch</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">RabbitMQ</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">WebSocket</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">Nginx</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">Docker</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">Kubernetes</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">Linux</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">Git</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">CI/CD</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">MySQL</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">PostgreSQL</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">Redis</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">MongoDB</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">Elasticsearch</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">RabbitMQ</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">WebSocket</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">Nginx</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">Docker</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">Kubernetes</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">Linux</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">Git</span><span class="skill-sep" aria-hidden="true">✦</span><span class="skill-word">CI/CD</span><span class="skill-sep" aria-hidden="true">✦</span></div></div>
+    </div>
+  </section>
+
+  <section class="section section-muted" id="testimonials">
+    <div class="container">
+      <div class="section-head section-head-center" data-reveal>
+    <p class="eyebrow">用户评价</p>
+    <h2>客户评价</h2>
+    
+  </div>
+      <div class="quote-grid">
+        <figure class="quote-card is-large" data-reveal>
+      <span class="quote-mark" aria-hidden="true">“</span>
+      <blockquote>矮子技术资源 重写了我们的撮合引擎，延迟降低了 80%，上线后一直非常稳定。</blockquote>
+      <figcaption>
+        <span class="quote-avatar">MC</span>
+        <span class="quote-person"><strong>Michael Chen</strong><small>金融科技公司 CTO</small></span>
+      </figcaption>
+    </figure>
+        <div class="quote-stack"><figure class="quote-card" data-reveal>
+      
+      <blockquote>沟通清晰，每周都有演示，还提前完成了交付。</blockquote>
+      <figcaption>
+        <span class="quote-avatar">SL</span>
+        <span class="quote-person"><strong>Sarah Lin</strong><small>电商平台创始人</small></span>
+      </figcaption>
+    </figure><figure class="quote-card" data-reveal>
+      
+      <blockquote>这套后台每天都能为我们团队节省好几个小时。</blockquote>
+      <figcaption>
+        <span class="quote-avatar">DW</span>
+        <span class="quote-person"><strong>David Wu</strong><small>运营负责人</small></span>
+      </figcaption>
+    </figure></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="section-head section-head-center" data-reveal>
+    <p class="eyebrow">定价</p>
+    <h2>简单透明的定价</h2>
+    
+  </div>
+      <div class="pricing-grid"><div class="price-card" data-reveal>
+      <div class="price-head">
+        <h3>技术咨询</h3>
+        
+      </div>
+      <p class="price-desc">架构评审、代码审计与问题排查。</p>
+      <div class="price"><span class="price-amount">$80</span><span class="price-unit">/ 小时</span></div>
+      <ul class="price-features"><li><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>远程会议</span></li><li><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>书面报告</span></li><li><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>后续答疑</span></li></ul>
+      <a class="btn btn-secondary btn-block" href="contact/index.html?plan=%E6%8A%80%E6%9C%AF%E5%92%A8%E8%AF%A2">开始使用</a>
+    </div><div class="price-card is-highlight" data-reveal>
+      <div class="price-head">
+        <h3>项目开发</h3>
+        <span class="price-badge">最受欢迎</span>
+      </div>
+      <p class="price-desc">固定范围，从需求到上线。</p>
+      <div class="price"><span class="price-amount">$5,000</span><span class="price-unit">起</span></div>
+      <ul class="price-features"><li><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>固定报价</span></li><li><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>每周演示</span></li><li><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>交付源码</span></li><li><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>30 天售后</span></li></ul>
+      <a class="btn btn-primary btn-block" href="contact/index.html?plan=%E9%A1%B9%E7%9B%AE%E5%BC%80%E5%8F%91">开始使用</a>
+    </div><div class="price-card" data-reveal>
+      <div class="price-head">
+        <h3>长期合作</h3>
+        
+      </div>
+      <p class="price-desc">持续开发与维护。</p>
+      <div class="price"><span class="price-amount">$3,000</span><span class="price-unit">/ 月</span></div>
+      <ul class="price-features"><li><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>优先响应</span></li><li><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>月度规划</span></li><li><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>服务器监控</span></li></ul>
+      <a class="btn btn-secondary btn-block" href="contact/index.html?plan=%E9%95%BF%E6%9C%9F%E5%90%88%E4%BD%9C">开始使用</a>
+    </div></div>
+    </div>
+  </section>
+
+  <section class="section" id="blog">
+    <div class="container">
+      <div class="section-head" data-reveal>
+    <div>
+      <p class="eyebrow">博客</p>
+      <h2>最新文章</h2>
+      
+    </div>
+    <a class="btn btn-secondary section-action" href="blog/index.html">查看所有文章<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+  </div>
+      <div class="post-list"><article class="post-row" data-reveal>
+    <a class="post-row-link" href="blog/rust-matching-engine-latency/index.html">
+      <div class="post-meta">
+        <span>2026年11月20日</span>
+        <span>1 分钟阅读</span>
+      </div>
+      <div class="post-main">
+        <h3>用 Rust 把撮合引擎延迟降低 80%</h3>
+        <p>无锁订单簿、内存池分配，以及真正起作用的那几件事。</p>
+      </div>
+      <span class="post-arrow"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+    </a>
+  </article><article class="post-row" data-reveal>
+    <a class="post-row-link" href="blog/vue-admin-permissions/index.html">
+      <div class="post-meta">
+        <span>2026年10月8日</span>
+        <span>1 分钟阅读</span>
+      </div>
+      <div class="post-main">
+        <h3>Vue 后台的按钮级权限设计</h3>
+        <p>如何让菜单、路由、按钮和后端角色保持一致。</p>
+      </div>
+      <span class="post-arrow"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+    </a>
+  </article><article class="post-row" data-reveal>
+    <a class="post-row-link" href="blog/zero-downtime-deploys/index.html">
+      <div class="post-meta">
+        <span>2026年8月15日</span>
+        <span>1 分钟阅读</span>
+      </div>
+      <div class="post-main">
+        <h3>单台服务器实现不停机发布</h3>
+        <p>用 Nginx 和 systemd 做蓝绿发布，不需要 Kubernetes。</p>
+      </div>
+      <span class="post-arrow"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+    </a>
+  </article></div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="container faq-layout">
+      <div class="faq-side" data-reveal>
+        <p class="eyebrow">常见问题</p>
+        <h2>常见问题解答</h2>
+        <a class="btn btn-secondary" href="contact/index.html">联系我<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="faq-list"><details class="faq-item" open>
+      <summary><span>项目怎么报价？</span><span class="faq-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <div class="faq-answer"><p>大部分项目在沟通需求后给出固定报价，小任务也可以按小时计费。</p></div>
+    </details><details class="faq-item">
+      <summary><span>一般需要多长时间？</span><span class="faq-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <div class="faq-answer"><p>落地页 1–2 周；完整平台通常 1–3 个月。</p></div>
+    </details><details class="faq-item">
+      <summary><span>会交付源码吗？</span><span class="faq-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <div class="faq-answer"><p>会。代码归你所有，同时交付文档和部署脚本。</p></div>
+    </details><details class="faq-item">
+      <summary><span>上线后提供维护吗？</span><span class="faq-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <div class="faq-answer"><p>每个项目含 30 天售后，也可以选择按月长期维护。</p></div>
+    </details></div>
+    </div>
+  </section>
+
+  <section class="section cta-section">
+    <div class="container">
+      <div class="cta-panel" data-reveal>
+        <div class="cta-glow" aria-hidden="true"></div>
+        <div class="cta-inner">
+          <div class="cta-copy">
+            <h2>心中已有项目构想</h2>
+            <p>告诉我你想开发什么。从架构设计到产品生产，我都能提供帮助。</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="contact/index.html">联系我们<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+            <a class="btn btn-secondary" href="docs/index.html">阅读文档</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section></main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© 2006-2026 laipiaozi.com</p>
+    <div class="footer-socials"><a class="icon-btn social-link" href="https://t.me/aizidage" aria-label="Telegram" title="Telegram" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a><a class="icon-btn social-link" href="https://signal.me/#eu/1J5rINTBAspTrnMLEN5OlQpgpT1LJd9_WgspTqiop1gj4uwxoyVIF42s6aSZhCjb" aria-label="Signal" title="Signal" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0q-.934 0-1.83.139l.17 1.111a11 11 0 0 1 3.32 0l.172-1.111A12 12 0 0 0 12 0M9.152.34A12 12 0 0 0 5.77 1.742l.584.961a10.8 10.8 0 0 1 3.066-1.27zm5.696 0-.268 1.094a10.8 10.8 0 0 1 3.066 1.27l.584-.962A12 12 0 0 0 14.848.34M12 2.25a9.75 9.75 0 0 0-8.539 14.459c.074.134.1.292.064.441l-1.013 4.338 4.338-1.013a.62.62 0 0 1 .441.064A9.7 9.7 0 0 0 12 21.75c5.385 0 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25m-7.092.068a12 12 0 0 0-2.59 2.59l.909.664a11 11 0 0 1 2.345-2.345zm14.184 0-.664.909a11 11 0 0 1 2.345 2.345l.909-.664a12 12 0 0 0-2.59-2.59M1.742 5.77A12 12 0 0 0 .34 9.152l1.094.268a10.8 10.8 0 0 1 1.269-3.066zm20.516 0-.961.584a10.8 10.8 0 0 1 1.27 3.066l1.093-.268a12 12 0 0 0-1.402-3.383M.138 10.168A12 12 0 0 0 0 12q0 .934.139 1.83l1.111-.17A11 11 0 0 1 1.125 12q0-.848.125-1.66zm23.723.002-1.111.17q.125.812.125 1.66c0 .848-.042 1.12-.125 1.66l1.111.172a12.1 12.1 0 0 0 0-3.662M1.434 14.58l-1.094.268a12 12 0 0 0 .96 2.591l-.265 1.14 1.096.255.36-1.539-.188-.365a10.8 10.8 0 0 1-.87-2.35m21.133 0a10.8 10.8 0 0 1-1.27 3.067l.962.584a12 12 0 0 0 1.402-3.383zm-1.793 3.848a11 11 0 0 1-2.345 2.345l.664.909a12 12 0 0 0 2.59-2.59zm-19.959 1.1L.357 21.48a1.8 1.8 0 0 0 2.162 2.161l1.954-.455-.256-1.095-1.953.455a.675.675 0 0 1-.81-.81l.454-1.954zm16.832 1.769a10.8 10.8 0 0 1-3.066 1.27l.268 1.093a12 12 0 0 0 3.382-1.402zm-10.94.213-1.54.36.256 1.095 1.139-.266c.814.415 1.683.74 2.591.961l.268-1.094a10.8 10.8 0 0 1-2.35-.869zm3.634 1.24-.172 1.111a12.1 12.1 0 0 0 3.662 0l-.17-1.111q-.812.125-1.66.125a11 11 0 0 1-1.66-.125"/></svg></a><a class="icon-btn social-link" href="mailto:laipiaozi@gmail.com" aria-label="Email" title="Email"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/></svg></a></div>
+  </div>
+</footer>
+<button class="to-top" type="button" aria-label="回到顶部"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+  <div class="search-modal" id="search-modal" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-labelledby="search-title">
+    <h2 class="sr-only" id="search-title">搜索</h2>
+    <div class="search-input-row">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="search-input" type="text" placeholder="搜索项目、文档、文章…" autocomplete="off" spellcheck="false" aria-label="搜索关键词">
+      <kbd>Esc</kbd>
+    </div>
+    <div class="search-results" id="search-results"></div>
+    <div class="search-hint">
+      <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+      <span><kbd>Enter</kbd> 打开</span>
+      <span><kbd>Esc</kbd> 关闭</span>
+    </div>
+  </div>
+</div>
+  <div class="toast-wrap" id="toast-wrap" aria-live="polite" aria-atomic="true"></div>
+  <script src="assets/search-index.js" defer></script>
+  <script>window.HERO_LINES=["$ ssh deploy@edge-01","connecting to 10.0.4.17:22 ...","[ OK ] handshake complete (ed25519)","$ ./deploy --zero-downtime","building release ............. done","uploading artifact 4.2 MB  ██████████ 100%","[ OK ] health check passed","switching traffic -> blue","0x7ffd3a10  4f 52 44 45 52 00 1a 9c  ORDER...","0x7ffd3a20  e3 01 7f 00 00 2c 88 41  ......,.A","sha256 9f2c1e7a4b0d...e01d  verified","GET /orders?page=1  200  3ms","ws: 1,284 clients online","tick 18,422/s  p99 1.8ms","cache hit ratio 98.7%","$ tail -f /var/log/edge.log","worker[3] ready","TLS 1.3 · h2 · brotli","backup snapshot #4127 stored","[WARN] retrying peer node-2 (1/3)","[ OK ] peer node-2 reconnected","migrations up to date","$ uptime","up 214 days, load 0.18 0.22 0.19","$ ping -c 1 gateway","64 bytes from 10.0.0.1: ttl=64 time=0.42 ms"];</script>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>
