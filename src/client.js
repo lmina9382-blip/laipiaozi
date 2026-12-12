@@ -565,8 +565,11 @@
   /* ---------------------------------------------------------------- */
 
   (function initDocs() {
-    if (page !== 'docs' || !window.DOCS_DATA) return;
-    var data = window.DOCS_DATA;
+    if (page !== 'docs') return;
+    var dataEl = document.getElementById('docs-data');
+    if (!dataEl) return;
+    var data;
+    try { data = JSON.parse(dataEl.textContent); } catch (e) { return; }
     var flat = [];
     data.groups.forEach(function (group) {
       group.pages.forEach(function (pg) {

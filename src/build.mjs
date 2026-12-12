@@ -323,6 +323,8 @@ function layout({ title, description, p, active, page, body, scripts = '', extra
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-MU0QDFLVx4IeDC2V1uxm1D+AGKht8io2Nyyf5BfK/IU='; style-src 'self' 'unsafe-inline' https://fonts.bunny.net; font-src https://fonts.bunny.net data:; img-src 'self' data:; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta id="meta-theme-color" name="theme-color" content="#18181b">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description || 'Project showcase, documentation and contact.')}">
@@ -967,7 +969,7 @@ function buildDocsPage(proj) {
     active: 'docs',
     page: 'docs',
     body,
-    scripts: `<script>window.DOCS_DATA=${pageData};</script>`,
+    scripts: `<script type="application/json" id="docs-data">${pageData}</script>`,
   });
 }
 
@@ -1087,17 +1089,17 @@ function buildContact() {
             <input class="hp-field" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="field">
               <label for="cf-name">姓名<span class="req">*</span></label>
-              <input id="cf-name" name="name" type="text" autocomplete="name" placeholder="你的名字">
+              <input id="cf-name" name="name" type="text" autocomplete="name" maxlength="80" placeholder="你的名字">
               <p class="field-error" data-error-for="name"></p>
             </div>
             <div class="field">
               <label for="cf-email">电子邮件<span class="req">*</span></label>
-              <input id="cf-email" name="email" type="email" autocomplete="email" placeholder="您的电子邮件">
+              <input id="cf-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="您的电子邮件">
               <p class="field-error" data-error-for="email"></p>
             </div>
             <div class="field">
               <label for="cf-subject">主题</label>
-              <input id="cf-subject" name="subject" type="text" placeholder="这是关于什么的？">
+              <input id="cf-subject" name="subject" type="text" maxlength="120" placeholder="这是关于什么的？">
             </div>
             <div class="form-grid">
               <div class="field">
@@ -1124,13 +1126,13 @@ function buildContact() {
             </div>
             <div class="field">
               <label for="cf-message">消息<span class="req">*</span></label>
-              <textarea id="cf-message" name="message" rows="5" placeholder="写下您的留言"></textarea>
+              <textarea id="cf-message" name="message" rows="5" maxlength="4000" placeholder="写下您的留言"></textarea>
               <p class="field-error" data-error-for="message"></p>
             </div>
             <div class="field">
               <label for="cf-captcha">验证码<span class="req">*</span></label>
               <div class="captcha-row">
-                <input id="cf-captcha" name="captcha" type="text" autocomplete="off" spellcheck="false" placeholder="请输入验证码" aria-label="验证码">
+                <input id="cf-captcha" name="captcha" type="text" autocomplete="off" spellcheck="false" maxlength="8" placeholder="请输入验证码" aria-label="验证码">
                 <canvas id="captcha-canvas" width="118" height="38" role="img" aria-label="点击刷新验证码" title="点击刷新验证码"></canvas>
               </div>
               <p class="field-error" data-error-for="captcha"></p>
